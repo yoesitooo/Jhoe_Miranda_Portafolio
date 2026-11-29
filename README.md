@@ -7,6 +7,8 @@
 
 Portafolio personal y hoja de vida en línea, bilingüe (EN/ES), con la identidad de marca de [Horum Labs](https://horumlabs.com).
 
+**🔗 En vivo: [jhoe-miranda-devv.vercel.app](https://jhoe-miranda-devv.vercel.app)** · CV: [inglés](https://jhoe-miranda-devv.vercel.app/cv) · [español](https://jhoe-miranda-devv.vercel.app/cv/es)
+
 > **🇬🇧 In English:** personal portfolio and online CV of Jhoe Miranda, junior software developer (backend & full-stack, TypeScript and Python) and co-founder of Horum Labs. Projects, experience, certificates and contact, in English and Spanish, with the CV downloadable in both languages.
 
 ![Vista previa de la página de proyectos](docs/preview.webp)
