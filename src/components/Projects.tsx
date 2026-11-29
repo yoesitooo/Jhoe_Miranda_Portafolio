@@ -1,0 +1,97 @@
+import type { CSSProperties, KeyboardEvent } from 'react';
+import { author } from '../content/data';
+import type { Project } from '../content/types';
+import { useI18n } from '../i18n/LangProvider';
+import { useTilt } from '../lib/hooks';
+import { Dialog } from './Dialog';
+import { Icon } from './Icon';
+import { Chips } from './ui';
+
+/** Enter/Space on a role="button" card. */
+export function activateOnKey(open: () => void) {
+  return (e: KeyboardEvent<HTMLElement>) => {
+    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      open();
+    }
+  };
+}
+
+export function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+  const tilt = useTilt();
+  const { t } = useI18n();
+  const isRepo = project.type === 'repo';
+  const href = project.live_url || project.repo_url || (isRepo ? author.github_url : undefined);
+
+  return (
+    <article
+      className="project-card"
+      style={{ '--i': index % 6 } as CSSProperties}
+      role="button"
+      tabIndex={0}
+      aria-label={t('viewSummary', { title: project.title })}
+      onClick={onOpen}
+      onKeyDown={activateOnKey(onOpen)}
+      {...tilt}
+    >
+      <div className="project-card__cover">
+        {project.image ? <img src={project.image} alt="" loading="lazy" /> : <span>{project.id}</span>}
+      </div>
+      <div className="project-card__head">
+        <h2 className="project-card__title">{project.title}</h2>
+        <span className="pill-mono">{project.category}</span>
+      </div>
+      <div className="project-card__foot">
+        <div className="project-card__meta">
+          <Chips tags={project.tags} max={3} />
+        </div>
+        {href && (
+          <a
+            className="project-card__link"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t(isRepo ? 'viewOnGithub' : 'viewLive')}: ${project.title}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Icon name={isRepo ? 'github' : 'arrowUpRight'} size={14} />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function ProjectDialog({ project, onClose }: { project: Project; onClose: () => void }) {
+  const { t } = useI18n();
+  return (
+    <Dialog
+      title={project.title}
+      className="doc-dialog project-dialog"
+      onClose={onClose}
+      barExtra={<span className="pill-mono">{project.category}</span>}
+    >
+      <div className="project-dialog__body">
+        {project.image && (
+          <div className="project-dialog__cover">
+            <img src={project.image} alt="" />
+          </div>
+        )}
+        <p className="project-dialog__summary">{project.summary || project.description}</p>
+        <Chips tags={project.tags} />
+        <div className="project-dialog__actions">
+          {project.live_url && (
+            <a className="btn btn--primary btn--small" href={project.live_url} target="_blank" rel="noopener noreferrer">
+              {t('viewLive')} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {project.repo_url && (
+            <a className="btn btn--ghost btn--small" href={project.repo_url} target="_blank" rel="noopener noreferrer">
+              {t('repository')} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </Dialog>
+  );
+}
