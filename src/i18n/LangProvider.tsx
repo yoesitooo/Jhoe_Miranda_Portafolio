@@ -21,7 +21,7 @@ function buildContent(lang: Lang) {
       return { ...project, type: project.type ?? 'project', tags: project.tags ?? [] };
     }),
     certificates: data.certificates.map((c) => localize(c, lang)),
-    courses: data.courses.map((c) => localize(c, lang)),
+    education: data.education.map((c) => localize(c, lang)),
     experience: data.experience.map((j) => localize(j, lang)),
     researchProfiles: data.researchProfiles.map((p) => localize(p, lang)),
     research: data.research.map((r) => localize(r, lang)),
@@ -41,16 +41,35 @@ interface I18n {
 
 const I18nContext = createContext<I18n | null>(null);
 
-function readStoredLang(): Lang {
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'es' ? 'es' : 'en';
-  } catch {
-    return 'en';
+const isLang = (value: string | null): value is Lang => value === 'en' || value === 'es';
+
+/**
+ * Initial language, in order of priority:
+ *  1. `?lang=es|en` in the URL — so a link can be sent in the recruiter's language (it is then remembered);
+ *  2. the language chosen on a previous visit;
+ *  3. the browser language (Spanish → es, anything else → en).
+ */
+function initialLang(): Lang {
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  if (isLang(fromUrl)) {
+    try {
+      localStorage.setItem(STORAGE_KEY, fromUrl);
+    } catch {
+      /* storage unavailable */
+    }
+    return fromUrl;
   }
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (isLang(stored)) return stored;
+  } catch {
+    /* storage unavailable */
+  }
+  return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en';
 }
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(readStoredLang);
+  const [lang, setLangState] = useState<Lang>(initialLang);
 
   useEffect(() => {
     document.documentElement.lang = lang;

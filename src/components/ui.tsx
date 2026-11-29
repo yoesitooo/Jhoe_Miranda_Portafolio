@@ -27,11 +27,20 @@ export function Chips({ tags, max = Infinity }: { tags: string[]; max?: number }
 }
 
 /** Page header: "/ slug · 00N" + big title, with optional actions on the right. */
-export function SectionHead({ section, actions }: { section: Section; actions?: ReactNode }) {
+export function SectionHead({
+  section,
+  actions,
+  docTitle,
+}: {
+  section: Section;
+  actions?: ReactNode;
+  /** Overrides the browser tab title (e.g. when a project dialog is open). */
+  docTitle?: string;
+}) {
   const copy = useI18n().section(section);
   return (
     <header className="section__head">
-      <title>{`${copy.label} — ${author.name}`}</title>
+      <title>{`${docTitle ?? copy.label} — ${author.name}`}</title>
       <div>
         <p className="section__label">
           / {copy.slug} · {sectionIndex(section)}

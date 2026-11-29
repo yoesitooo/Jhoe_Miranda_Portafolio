@@ -5,7 +5,7 @@ export type SectionPath =
   | '/proyectos'
   | '/experiencia'
   | '/certificados'
-  | '/cursos'
+  | '/educacion'
   | '/investigacion'
   | '/contacto';
 
@@ -24,7 +24,7 @@ export const SECTIONS: Section[] = [
   { path: '/proyectos', icon: 'projects' },
   { path: '/experiencia', icon: 'briefcase' },
   { path: '/certificados', icon: 'award' },
-  { path: '/cursos', icon: 'cap' },
+  { path: '/educacion', icon: 'cap' },
   { path: '/investigacion', icon: 'flask' },
   { path: '/contacto', icon: 'mail' },
 ];
@@ -34,7 +34,7 @@ export const SECTION_COPY: Record<Lang, Record<SectionPath, SectionCopy>> = {
     '/proyectos': { label: 'Projects', slug: 'projects', title: "Things I've built." },
     '/experiencia': { label: 'Experience', slug: 'experience', title: "Where I've worked." },
     '/certificados': { label: 'Certificates', slug: 'certificates', title: 'Certifications.' },
-    '/cursos': { label: 'Courses', slug: 'courses', title: "What I'm still learning." },
+    '/educacion': { label: 'Education', slug: 'education', title: "What I'm still learning." },
     '/investigacion': { label: 'Research', slug: 'research', title: 'Research.' },
     '/contacto': { label: 'Contact', slug: 'contact', title: "Let's talk?" },
   },
@@ -42,7 +42,7 @@ export const SECTION_COPY: Record<Lang, Record<SectionPath, SectionCopy>> = {
     '/proyectos': { label: 'Proyectos', slug: 'proyectos', title: 'Cosas que he construido.' },
     '/experiencia': { label: 'Experiencia', slug: 'experiencia', title: 'Dónde he trabajado.' },
     '/certificados': { label: 'Certificados', slug: 'certificados', title: 'Certificaciones.' },
-    '/cursos': { label: 'Cursos', slug: 'cursos', title: 'Lo que sigo aprendiendo.' },
+    '/educacion': { label: 'Educación', slug: 'educación', title: 'Lo que sigo aprendiendo.' },
     '/investigacion': { label: 'Investigación', slug: 'investigación', title: 'Investigación.' },
     '/contacto': { label: 'Contacto', slug: 'contacto', title: '¿Hablamos?' },
   },

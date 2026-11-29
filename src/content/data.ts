@@ -82,6 +82,14 @@ export const projects: Localized<Project>[] = [
     id: 'lexai',
     title: 'LexAI',
     category: 'saas',
+    areas: ['fullstack', 'ai'],
+    role: 'Co-developer with Alexander Morales: deadline engine, notifications, LLM layer, test suite and Docker deployment.',
+    year: '2026',
+    highlights: [
+      '846 automated tests in 76 files, on every push',
+      'Deadlines in Colombian business days, holidays included',
+      'Test deployment on AWS EC2 with Docker Compose + Caddy',
+    ],
     type: 'project',
     image: '/uploads/lexai.webp',
     live_url: 'https://lexai-horumlabs.vercel.app',
@@ -91,6 +99,12 @@ export const projects: Localized<Project>[] = [
       'Legal-tech SaaS for independent lawyers in Colombia. Started at a hackathon and built with a teammate: a Next.js web app plus an independent node-cron worker that checks the national court system (CPNU) every business day, detects new court actions and analyses them with an LLM.\n\nLegal deadlines are computed in Colombian business days (holidays included), with email and in-app notifications before they expire, behind a provider-agnostic LLM layer (OpenAI, Anthropic, Gemini).\n\n846 automated tests in 76 files (unit, integration, accessibility and property-based with fast-check) run on every push with GitHub Actions. Packaged with Docker Compose (web, worker, PostgreSQL, Caddy with automatic HTTPS) in a multi-stage, non-root image and test-deployed on AWS EC2. The public demo on Vercel + Supabase gives each visitor an isolated sandbox account that expires after 24 h.',
     tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Docker', 'Vitest', 'LLM'],
     es: {
+      role: 'Codesarrollador con Alexander Morales: motor de plazos, notificaciones, capa LLM, suite de pruebas y despliegue con Docker.',
+      highlights: [
+        '846 pruebas automatizadas en 76 archivos, en cada push',
+        'Plazos en días hábiles colombianos, con festivos',
+        'Despliegue de prueba en AWS EC2 con Docker Compose + Caddy',
+      ],
       description: 'SaaS LegalTech que vigila procesos judiciales para abogados en Colombia y calcula plazos legales.',
       summary:
         'SaaS LegalTech para abogados independientes en Colombia. Nació en una hackatón y lo construí con un compañero: una app web en Next.js y un worker independiente con node-cron que consulta cada día hábil la CPNU de la Rama Judicial, detecta actuaciones nuevas y las analiza con un LLM.\n\nLos plazos legales se calculan en días hábiles colombianos (con festivos), con notificaciones por email e in-app antes de que venzan, sobre una capa LLM independiente del proveedor (OpenAI, Anthropic, Gemini).\n\n846 pruebas automatizadas en 76 archivos (unitarias, integración, accesibilidad y basadas en propiedades con fast-check) corren en cada push con GitHub Actions. Empaquetado con Docker Compose (web, worker, PostgreSQL, Caddy con HTTPS automático) en una imagen multi-stage sin root y con despliegue de prueba en AWS EC2. El demo público en Vercel + Supabase le da a cada visitante una cuenta aislada que se borra a las 24 h.',
@@ -100,6 +114,14 @@ export const projects: Localized<Project>[] = [
     id: 'specforge',
     title: 'SpecForge',
     category: 'ai agents',
+    areas: ['ai'],
+    role: 'Solo project.',
+    year: '2026',
+    highlights: [
+      '102 pytest tests in CI',
+      'Automatic fallback across 6 free LLM tiers and subscription CLIs',
+      'Repairs run on their own git branch, with rollback',
+    ],
     type: 'project',
     image: '/uploads/specforge.webp',
     live_url: '',
@@ -109,6 +131,12 @@ export const projects: Localized<Project>[] = [
       'Python multi-agent tool with two modes.\n\nGenerate: an idea becomes user stories with EARS acceptance criteria and use cases → design contracts → a task plan with one owner per file, implemented by parallel agents in dependency waves, each with only the context its task needs. Every stage artifact is validated on arrival (unique IDs, no dependency cycles, criteria coverage).\n\nRepair: reproduce the failing tests → localize → minimal SEARCH/REPLACE patch → re-run, on its own git branch with rollback. Past fixes are remembered in SQLite FTS5. An LLM router falls back automatically across free tiers (Gemini, Groq, Cerebras, OpenRouter…) and subscription CLIs. 102 pytest tests in CI.',
     tags: ['Python', 'asyncio', 'httpx', 'SQLite FTS5', 'pytest', 'LLM'],
     es: {
+      role: 'Proyecto individual.',
+      highlights: [
+        '102 pruebas con pytest en CI',
+        'Respaldo automático entre 6 planes gratis de LLM y CLIs de suscripción',
+        'Las reparaciones corren en su propia rama git, con reversión',
+      ],
       category: 'agentes ia',
       description: 'Herramienta multi-agente: generación guiada por especificaciones y reparación validada con pruebas.',
       summary:
@@ -119,6 +147,14 @@ export const projects: Localized<Project>[] = [
     id: 'relevo',
     title: 'Relevo',
     category: 'backend',
+    areas: ['backend'],
+    role: 'Solo project.',
+    year: '2026',
+    highlights: [
+      '38 tests on real PostgreSQL',
+      '4 concurrent workers, 0 duplicate deliveries',
+      'Playwright e2e and Postman (Newman) in CI',
+    ],
     type: 'project',
     image: '/uploads/relevo.webp',
     live_url: '',
@@ -128,6 +164,12 @@ export const projects: Localized<Project>[] = [
       'Webhook relay: providers post to it, Relevo verifies the signature over the raw body (Standard Webhooks and GitHub, constant-time compare, 5-minute replay window), stores each event once and answers 202 immediately. A worker then delivers it to every destination with exponential backoff and jitter, re-signing each request with the destination’s own secret.\n\nPostgreSQL is the queue (FOR UPDATE SKIP LOCKED + a lease): a test with 4 concurrent workers over 40 events proves zero duplicate deliveries. Secrets are encrypted at rest (AES-256-GCM). An Angular 22 panel lists events and their delivery timeline and lets you redeliver.\n\n38 tests on real PostgreSQL, Playwright e2e, a Postman collection run with Newman in CI, and Docker Compose. Specs (EARS criteria, contracts, tasks) were written before the code.',
     tags: ['Node.js', 'TypeScript', 'Fastify', 'PostgreSQL', 'Angular', 'Docker'],
     es: {
+      role: 'Proyecto individual.',
+      highlights: [
+        '38 pruebas con PostgreSQL real',
+        '4 trabajadores en paralelo, 0 entregas duplicadas',
+        'E2e con Playwright y Postman (Newman) en CI',
+      ],
       description: 'Relé de webhooks con firmas verificadas, deduplicación y reintentos, usando PostgreSQL como cola.',
       summary:
         'Relé de webhooks: los proveedores le envían sus webhooks, Relevo verifica la firma sobre el cuerpo crudo (Standard Webhooks y GitHub, comparación en tiempo constante, ventana de 5 minutos contra repeticiones), guarda cada evento una sola vez y responde 202 de inmediato. Un trabajador lo entrega a cada destino con espera exponencial y aleatoriedad, re-firmando cada envío con el secreto propio del destino.\n\nPostgreSQL es la cola (FOR UPDATE SKIP LOCKED + arriendo): una prueba con 4 trabajadores en paralelo sobre 40 eventos demuestra cero entregas duplicadas. Los secretos se guardan cifrados (AES-256-GCM). Un panel en Angular 22 muestra los eventos, la línea de tiempo de intentos y permite reenviar.\n\n38 pruebas con PostgreSQL real, e2e con Playwright, colección de Postman corrida con Newman en CI y Docker Compose. Las especificaciones (criterios EARS, contratos, tareas) se escribieron antes del código.',
@@ -137,6 +179,14 @@ export const projects: Localized<Project>[] = [
     id: 'horum-booking',
     title: 'Horum Booking',
     category: 'saas',
+    areas: ['fullstack', 'backend'],
+    role: 'Lead developer of this Horum Labs team project.',
+    year: '2026',
+    highlights: [
+      'Tenant isolation with Postgres Row Level Security',
+      'Embeddable booking widget: one <script> tag',
+      'Slot availability with overlap detection',
+    ],
     type: 'project',
     image: '/uploads/horum-booking.webp',
     live_url: 'https://horum-booking.vercel.app',
@@ -146,6 +196,12 @@ export const projects: Localized<Project>[] = [
       'Multi-tenant appointment scheduling platform: each business gets its own branches, staff, services and a public booking page that can be embedded on any website with one <script> tag.\n\nFastAPI REST API with versioned routers, a slot-availability algorithm with overlap detection, JWT auth, Google Calendar sync and email notifications. Next.js App Router frontend with owner dashboard and public booking flow. Supabase Postgres with Row Level Security for tenant isolation. Team project at Horum Labs.',
     tags: ['Next.js', 'FastAPI', 'Supabase', 'PostgreSQL', 'Docker'],
     es: {
+      role: 'Desarrollador principal de este proyecto en equipo de Horum Labs.',
+      highlights: [
+        'Aislamiento por negocio con Row Level Security de Postgres',
+        'Widget de reservas embebible: una etiqueta <script>',
+        'Disponibilidad de horarios con detección de choques',
+      ],
       description: 'SaaS de agendamiento marca blanca multi-negocio con widget embebible.',
       summary:
         'Plataforma de agendamiento de citas multi-negocio: cada negocio tiene sus sedes, personal, servicios y una página pública de reservas que se puede incrustar en cualquier sitio con una etiqueta <script>.\n\nAPI REST en FastAPI con routers versionados, algoritmo de disponibilidad con detección de choques, autenticación JWT, sincronización con Google Calendar y notificaciones por correo. Frontend en Next.js App Router con panel del dueño y flujo público de reserva. Supabase Postgres con Row Level Security para aislar a cada negocio. Proyecto en equipo en Horum Labs.',
@@ -155,6 +211,10 @@ export const projects: Localized<Project>[] = [
     id: 'horumlife',
     title: 'HorumLife',
     category: 'pwa',
+    areas: ['fullstack', 'ai'],
+    role: 'Lead developer of this Horum Labs team project.',
+    year: '2026',
+    highlights: ['Deny-by-default Firestore rules, data isolated per user', 'AI mentor with Gemini', 'Currently being rebuilt'],
     type: 'project',
     image: '/uploads/horumlife.webp',
     live_url: 'https://horum-life.vercel.app',
@@ -164,6 +224,8 @@ export const projects: Localized<Project>[] = [
       'A gamified "life OS" PWA: track finances (budget rings per category), gym workouts, study sessions and daily habits with streaks in one place. Every module feeds XP and stats like an RPG, with a reward store, and a Gemini-powered AI mentor answers in the context of your progress.\n\nGoogle Sign-In and per-user sync to Firestore, locked down with deny-by-default rules. Views only talk to a service layer, so storage and UI stay decoupled. Team project at Horum Labs, currently being rebuilt.',
     tags: ['React 19', 'TypeScript', 'Vite', 'Firebase', 'Gemini'],
     es: {
+      role: 'Desarrollador principal de este proyecto en equipo de Horum Labs.',
+      highlights: ['Reglas de Firestore que niegan todo por defecto, datos aislados por usuario', 'Mentor con IA (Gemini)', 'En reconstrucción'],
       description: 'PWA "life OS" gamificada: finanzas, gimnasio, estudio y hábitos con un mentor IA.',
       summary:
         'PWA de gestión personal gamificada: finanzas (anillos de presupuesto por categoría), rutinas de gimnasio, sesiones de estudio y hábitos diarios con rachas en un solo lugar. Cada módulo suma XP y estadísticas tipo RPG, con tienda de recompensas, y un mentor con IA (Gemini) responde según tu progreso.\n\nInicio de sesión con Google y sincronización por usuario en Firestore, protegida con reglas que niegan todo por defecto. Las vistas solo hablan con una capa de servicios, así almacenamiento e interfaz quedan desacoplados. Proyecto en equipo en Horum Labs, actualmente en reconstrucción.',
@@ -173,6 +235,10 @@ export const projects: Localized<Project>[] = [
     id: 'sdd-ecosystem',
     title: 'SDD Ecosystem',
     category: 'ai agents',
+    areas: ['ai'],
+    role: 'Creator.',
+    year: '2026',
+    highlights: ['11 specialized agents orchestrated as a DAG', '11 supported project types', 'Voice, terminal and Telegram interfaces'],
     type: 'project',
     image: '/uploads/sdd-ecosystem.webp',
     live_url: '',
@@ -182,6 +248,8 @@ export const projects: Localized<Project>[] = [
       'Multi-agent system with two modes.\n\nJarvis: an AI assistant by voice (wake word, Whisper STT, Edge TTS), terminal or Telegram that searches the web, creates Word/Excel/PowerPoint/PDF documents, controls the PC, looks at the screen and keeps a persistent memory.\n\nDAG orchestrator: 11 specialized agents (discovery → requirements → architecture → UX/UI → user stories → tech spec → frontend, backend and database → QA → code review) turn a description into a project for one of 11 supported types (landing, SaaS, API, bots, CLI, mobile, desktop…), with circuit breaker, autopilot and rollback per phase. LLMs via Groq, NVIDIA NIM and the Claude CLI. The precursor of SpecForge.',
     tags: ['Python', 'FastAPI', 'WebSockets', 'Groq', 'Telegram', 'LLM'],
     es: {
+      role: 'Creador.',
+      highlights: ['11 agentes especializados orquestados como un DAG', '11 tipos de proyecto soportados', 'Interfaces por voz, terminal y Telegram'],
       category: 'agentes ia',
       description: 'Sistema multi-agente que convierte una descripción en lenguaje natural en un proyecto de software funcional.',
       summary:
@@ -192,6 +260,14 @@ export const projects: Localized<Project>[] = [
     id: 'lexco',
     title: 'LexCo',
     category: 'research',
+    areas: ['ai'],
+    role: 'Developer in the AI and Smart Cities Research Group, Universidad Distrital.',
+    year: '2026',
+    highlights: [
+      'SECOP II 2021–2023, up to 114k contracts per year',
+      '24% of later sanctions in the top 10%, vs 9% by supplier size',
+      'Work in progress',
+    ],
     type: 'project',
     image: '/uploads/lexco.webp',
     live_url: '',
@@ -201,6 +277,12 @@ export const projects: Localized<Project>[] = [
       'Research project with the AI and Smart Cities Research Group at Universidad Distrital: an adaptation to Colombia of Medina-Hernández, Kertész and Fazekas (2026, Scientific Reports) that ranks public contracts by review priority, combining procurement red flags, entity–supplier network metrics and Positive-Unlabeled learning with supplier sanctions as positives.\n\nEnd-to-end prototype on SECOP II 2021–2023 (up to 114k contracts per year). Trained on 2021–2022 and ranking 2023, it catches 24% of later sanctions in the top 10% of the ranking, versus 9% when ordering by supplier size. Includes a Streamlit dashboard, SHAP interpretation and a 28-slide presentation. The output is a priority for human review, not an accusation.',
     tags: ['Python', 'ML', 'Streamlit', 'SHAP', 'PU learning'],
     es: {
+      role: 'Desarrollador en el Grupo de Investigación en IA y Ciudades Inteligentes, Universidad Distrital.',
+      highlights: [
+        'SECOP II 2021–2023, hasta 114 mil contratos por año',
+        '24% de las sanciones posteriores en el 10% superior, frente a 9% por tamaño',
+        'Trabajo en curso',
+      ],
       category: 'investigación',
       description: 'Priorización de riesgo con machine learning en la contratación pública colombiana (SECOP II).',
       summary:
@@ -212,6 +294,10 @@ export const projects: Localized<Project>[] = [
     id: 'colombia-burn-calendar',
     title: 'Colombia Burn Calendar',
     category: 'hackathon',
+    areas: ['web'],
+    role: 'Team of 3 with Alexander Morales and Tomas Gutierrez.',
+    year: '2026',
+    highlights: ['Fire activity since 2003 for any municipality or drawn area', 'Harmonized MODIS + VIIRS hot spots'],
     type: 'project',
     image: '/uploads/burn-calendar.webp',
     live_url: 'https://nasa-space-apps-2026-burn-calendar.vercel.app',
@@ -221,6 +307,8 @@ export const projects: Localized<Project>[] = [
       'NASA Space Apps Challenge 2026 (Ipiales local event). A daily calendar of satellite fire activity since 2003 for any Colombian municipality, department or area you draw on the map, built on harmonized NASA FIRMS hot spots (MODIS + VIIRS). It compares each day with its history to tell an ordinary dry season from an unusual one, and lets you download the data.',
     tags: ['React', 'Python', 'NASA FIRMS'],
     es: {
+      role: 'Equipo de 3 con Alexander Morales y Tomas Gutierrez.',
+      highlights: ['Actividad de fuego desde 2003 para cualquier municipio o área dibujada', 'Puntos de calor MODIS + VIIRS armonizados'],
       description: 'Calendario de incendios en Colombia con datos satelitales MODIS y VIIRS de la NASA.',
       summary:
         'NASA Space Apps Challenge 2026 (sede Ipiales). Calendario diario de actividad de fuego por satélite desde 2003 para cualquier municipio, departamento o área que dibujes en el mapa en Colombia, sobre los puntos de calor armonizados de NASA FIRMS (MODIS + VIIRS). Compara cada día con su historia para distinguir una temporada seca normal de una inusual, y permite descargar los datos.',
@@ -230,6 +318,9 @@ export const projects: Localized<Project>[] = [
     id: 'vexo-try',
     title: 'VexoTry',
     category: 'landing',
+    areas: ['web'],
+    role: 'Horum Labs team, client project.',
+    year: '2026',
     type: 'project',
     image: '/uploads/vexo-try.webp',
     live_url: 'https://vexo-try.vercel.app',
@@ -239,6 +330,7 @@ export const projects: Localized<Project>[] = [
       'Client landing page built at Horum Labs for Artificial Intelligence and Automation services. Futuristic design with interactive components optimized for conversion, high-fidelity carousels and an immersive experience powered by Framer Motion.',
     tags: ['React', 'Framer Motion', 'Tailwind'],
     es: {
+      role: 'Equipo de Horum Labs, proyecto para cliente.',
       description: 'Landing page de alto impacto para servicios de IA y automatización, pensada para convertir.',
       summary:
         'Landing page para un cliente, hecha en Horum Labs, de servicios de Inteligencia Artificial y Automatización. Diseño futurista con componentes interactivos optimizados para conversión, carruseles de alta fidelidad y una experiencia inmersiva impulsada por Framer Motion.',
@@ -248,6 +340,8 @@ export const projects: Localized<Project>[] = [
     id: 'odontologia-yohanna-miranda',
     title: 'Odontología Yohanna Miranda',
     category: 'website',
+    areas: ['web'],
+    role: 'Freelance, solo.',
     type: 'project',
     image: '/uploads/odontologia-yohanna-miranda.webp',
     live_url: 'https://consultorio-dra-yohanna-miranda.vercel.app',
@@ -257,6 +351,7 @@ export const projects: Localized<Project>[] = [
       'Freelance project: the digital presentation of Dr. Yohanna Miranda, a periodontics and oral medicine specialist in Bogotá. It showcases dental aesthetics, 3D implants and gum health treatments, her professional background, and lets patients book appointments directly. React and Tailwind on the front, Express backend.',
     tags: ['React', 'Tailwind', 'Express'],
     es: {
+      role: 'Freelance, individual.',
       category: 'sitio web',
       description: 'Sitio de una especialista en Periodoncia y Medicina Oral en Bogotá, con agendamiento de citas.',
       summary:
@@ -267,6 +362,8 @@ export const projects: Localized<Project>[] = [
     id: 'nexo-ud',
     title: 'NexoUD',
     category: 'web app',
+    areas: ['fullstack'],
+    role: 'Horum Labs team.',
     type: 'project',
     image: '/uploads/nexo-ud.webp',
     live_url: 'https://nexo-ud-front.vercel.app',
@@ -276,6 +373,7 @@ export const projects: Localized<Project>[] = [
       'An academic planner that helps students organize their semester: build schedules, search courses, validate prerequisites and detect conflicts before enrollment. Team project at Horum Labs.',
     tags: ['React', 'Java', 'PostgreSQL', 'Docker'],
     es: {
+      role: 'Equipo de Horum Labs.',
       description: 'Planificador académico para organizar materias y horarios en la Universidad Distrital.',
       summary:
         'Planificador académico que ayuda a los estudiantes a organizar su semestre: crear horarios, buscar materias, validar prerrequisitos y detectar conflictos antes de la inscripción. Proyecto en equipo en Horum Labs.',
@@ -285,6 +383,8 @@ export const projects: Localized<Project>[] = [
     id: 'tienda-style',
     title: 'Tienda Style',
     category: 'e-commerce',
+    areas: ['web'],
+    role: 'Horum Labs team.',
     type: 'project',
     image: '/uploads/tienda-style.webp',
     live_url: 'https://tienda-style-three.vercel.app',
@@ -294,6 +394,7 @@ export const projects: Localized<Project>[] = [
       'Minimal luxury fashion e-commerce focused on premium aesthetics. Three.js for interactive 3D elements, Framer Motion for fluid animations and React for a scalable architecture, with dynamic sections for men, women and accessories. Team project at Horum Labs.',
     tags: ['React', 'Three.js', 'Framer Motion', 'Tailwind'],
     es: {
+      role: 'Equipo de Horum Labs.',
       description: 'E-commerce de moda minimalista y de lujo con elementos 3D interactivos y animaciones fluidas.',
       summary:
         'E-commerce de moda minimalista y de lujo con enfoque en la estética premium. Three.js para elementos 3D interactivos, Framer Motion para animaciones fluidas y React para una arquitectura escalable, con secciones dinámicas para hombres, mujeres y accesorios. Proyecto en equipo en Horum Labs.',
@@ -303,6 +404,9 @@ export const projects: Localized<Project>[] = [
     id: 'horum-labs',
     title: 'Horum Labs',
     category: 'website',
+    areas: ['web'],
+    role: 'Co-founder; built as a team.',
+    year: '2026',
     type: 'project',
     image: '/uploads/horum-labs.webp',
     live_url: 'https://www.horumlabs.com',
@@ -312,6 +416,7 @@ export const projects: Localized<Project>[] = [
       'Website of Horum Labs, the development team I co-founded with classmates: a searchable repository of the team’s projects filtered by technology and author, plus a profile page for each member. The design system this portfolio is built on.',
     tags: ['React', 'JavaScript', 'CSS'],
     es: {
+      role: 'Cofundador; hecho en equipo.',
       category: 'sitio web',
       description: 'Sitio del equipo Horum Labs: proyectos, miembros y sus portafolios.',
       summary:
@@ -377,7 +482,34 @@ export const certificates: Localized<Credential>[] = [
   },
 ];
 
-export const courses: Localized<Credential>[] = [];
+/** Degree, hackathons and courses. Same card format as certificates. */
+export const education: Localized<Credential>[] = [
+  {
+    title: 'B.Sc. Systems Engineering',
+    institution: 'Universidad Distrital Francisco José de Caldas',
+    date: 'Grad. Jun 2029',
+    hours: '7th semester (2027-1)',
+    description: 'Academic projects: SimplexOptimizer (interactive Simplex Big-M solver) and Carrera Matemática (math game for primary school).',
+    es: {
+      title: 'Ingeniería de Sistemas',
+      date: 'Grado jun. 2029',
+      hours: '7.º semestre (2027-1)',
+      description:
+        'Proyectos académicos: SimplexOptimizer (solucionador interactivo Simplex con Gran M) y Carrera Matemática (juego de matemáticas para primaria).',
+    },
+  },
+  {
+    title: 'NASA Space Apps Challenge 2026',
+    institution: 'NASA · Ipiales local event',
+    date: '2026',
+    image: '/uploads/burn-calendar.webp',
+    description: 'Hackathon project: Colombia Burn Calendar, a wildfire calendar built on NASA satellite data, with a team of 3.',
+    es: {
+      institution: 'NASA · sede Ipiales',
+      description: 'Proyecto de la hackatón: Colombia Burn Calendar, un calendario de incendios con datos satelitales de la NASA, en equipo de 3.',
+    },
+  },
+];
 
 export const researchProfiles: Localized<ResearchProfile>[] = [
   { type: 'scholar', url: '', label: '' },

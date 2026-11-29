@@ -13,10 +13,11 @@ Portafolio personal y hoja de vida en línea, bilingüe (EN/ES), con la identida
 
 ## Qué tiene
 
-- **Inicio** con foto, enlaces y botón para descargar el CV en el idioma activo.
-- **Proyectos** con portada, stack y un resumen detallado en un diálogo, más enlaces a la demo y al repositorio.
-- **Experiencia**, **certificados**, **cursos**, **investigación** y **contacto**.
-- Cambio de idioma EN/ES que se recuerda entre visitas.
+- **Inicio** con foto, disponibilidad, enlaces y botón para descargar el CV en el idioma activo.
+- **Proyectos** con filtros (full-stack, IA, backend, web), portada, stack y un diálogo con el resumen, el rol, el año y las cifras clave, más enlaces a la demo y al repositorio.
+- **Experiencia**, **certificados**, **educación**, **investigación** y **contacto** (con la hoja de vida en PDF).
+- Cambio de idioma EN/ES que se recuerda entre visitas. En la primera visita se usa el idioma del navegador.
+- **Vistas previas al compartir:** cada página y cada proyecto tiene su título, descripción e imagen para LinkedIn, WhatsApp y Google. También hay sitemap, robots.txt y datos estructurados (schema.org `Person`). Ver [`plugins/seo.ts`](plugins/seo.ts).
 - Detalles de la marca Horum: un borde de luz animado en canvas con el color del autor, una linterna que sigue al cursor, navegación de vidrio con una píldora que se desliza, un carrusel de tecnologías y tarjetas con inclinación 3D.
 - Respeta `prefers-reduced-motion` y tiene barra de navegación inferior en móvil.
 
@@ -45,9 +46,27 @@ npm run build      # typecheck + build de producción en dist/
 npm run preview    # sirve dist/
 ```
 
-## Despliegue
+## Links para mandar
 
-Pensado para Vercel: [`vercel.json`](vercel.json) redirige todas las rutas a `index.html` para que funcione el enrutado del lado del cliente. Framework preset: **Vite**.
+| Link | Abre |
+|---|---|
+| `/` | El portafolio, en el idioma del navegador |
+| `/?lang=es` · `/?lang=en` | El portafolio en ese idioma (sirve con cualquier ruta) |
+| `/cv` · `/cv/es` | La hoja de vida en PDF, en inglés o en español |
+| `/proyectos/<id>` | Un proyecto abierto directamente, p. ej. `/proyectos/lexai` |
+
+## Despliegue (Vercel)
+
+1. En [vercel.com/new](https://vercel.com/new), importa este repositorio. Vercel detecta **Vite**, así que no hay que configurar nada.
+2. **Deploy.** Cada push a `main` vuelve a desplegar.
+3. Opcional: en el proyecto, abre **Analytics** y pulsa **Enable** para ver las visitas. La analítica no usa cookies.
+
+[`vercel.json`](vercel.json) tiene las redirecciones de `/cv` y envía cualquier otra ruta a la app. Las URLs absolutas de las vistas previas salen de `VERCEL_PROJECT_PRODUCTION_URL`, que Vercel define solo. Con un dominio propio, define `SITE_URL=https://tudominio.com` en las variables de entorno.
+
+## Automatizaciones
+
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)): typecheck y build en cada push y en cada pull request.
+- **Links** ([`links.yml`](.github/workflows/links.yml)): cada lunes revisa que funcionen todas las demos, repos y perfiles enlazados. Si alguno se cae, GitHub te avisa por correo.
 
 ## Créditos
 

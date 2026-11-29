@@ -28,13 +28,13 @@ function ExploreCard({ section, index, count }: { section: Section; index: numbe
 
 export function Home() {
   const { t, content } = useI18n();
-  const { author, projects, experience, certificates, courses, research, stack } = content;
+  const { author, projects, experience, certificates, education, research, stack } = content;
 
   const counts: Record<SectionPath, string> = {
     '/proyectos': t('countProjects', { n: projects.length }),
     '/experiencia': t('countRoles', { n: experience.length }),
     '/certificados': t('countCertificates', { n: certificates.length }),
-    '/cursos': t('countCourses', { n: courses.length }),
+    '/educacion': t('countEducation', { n: education.length }),
     '/investigacion': t('countWorks', { n: research.length }),
     '/contacto': t('countChannels', { n: author.socials.length }),
   };

@@ -48,10 +48,16 @@ function CredDialog({ item, onClose }: { item: Credential; onClose: () => void }
     [t('date'), item.date],
     [t('duration'), item.hours],
     ['ID', item.credential_id],
+    [t('details'), item.description],
   ];
   return (
     <Dialog title={item.title} className="doc-dialog project-dialog" onClose={onClose}>
       <div className="project-dialog__body">
+        {item.image && (
+          <div className="project-dialog__cover">
+            <img src={item.image} alt="" />
+          </div>
+        )}
         <dl className="cred-dialog__list">
           {rows
             .filter(([, value]) => value)
@@ -74,7 +80,10 @@ function CredDialog({ item, onClose }: { item: Credential; onClose: () => void }
   );
 }
 
-/** Grid of certificates/courses. Opens the image when there is one, otherwise a details dialog. */
+/**
+ * Grid of certificates / education entries. A bare image (e.g. a scanned certificate)
+ * opens in the image viewer; anything with extra details opens the details dialog.
+ */
 export function CredGrid({ items, emptyText }: { items: Credential[]; emptyText: string }) {
   const [open, setOpen] = useState<Credential | null>(null);
   if (!items.length) return <Empty>{emptyText}</Empty>;
@@ -85,7 +94,7 @@ export function CredGrid({ items, emptyText }: { items: Credential[]; emptyText:
           <CredCard key={`${item.title}-${item.institution}`} item={item} index={i} onOpen={() => setOpen(item)} />
         ))}
       </div>
-      {open?.image ? (
+      {open?.image && !open.description ? (
         <DocDialog key={open.image} title={open.title} src={open.image} onClose={() => setOpen(null)} />
       ) : (
         open && <CredDialog item={open} onClose={() => setOpen(null)} />

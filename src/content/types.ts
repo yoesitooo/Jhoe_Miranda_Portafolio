@@ -30,16 +30,28 @@ export interface StackItem {
   kind: string;
 }
 
+/** Buckets used by the filter chips on the projects page. A project can be in several. */
+export type ProjectArea = 'fullstack' | 'ai' | 'backend' | 'web';
+
 export interface Project {
+  /** Also the URL slug: /proyectos/<id> opens this project directly. */
   id: string;
   title: string;
   category: string;
+  areas: ProjectArea[];
   type?: 'project' | 'repo';
   image?: string;
   live_url?: string;
   repo_url?: string;
+  /** One line: shown in link previews and search results. */
   description: string;
+  /** Long text for the project dialog. Blank lines separate paragraphs. */
   summary?: string;
+  /** What I did and with whom. */
+  role?: string;
+  year?: string;
+  /** Key numbers or outcomes, shown in the dialog. */
+  highlights?: string[];
   tags: string[];
 }
 
@@ -51,6 +63,8 @@ export interface Credential {
   credential_id?: string;
   credential_url?: string;
   image?: string;
+  /** Extra details, shown only in the dialog. */
+  description?: string;
 }
 
 export interface Job {

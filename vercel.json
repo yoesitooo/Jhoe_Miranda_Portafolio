@@ -1,3 +1,9 @@
 {
+  "redirects": [
+    { "source": "/cv", "destination": "/cv/jhoe-miranda-cv-en.pdf", "permanent": false },
+    { "source": "/cv/en", "destination": "/cv/jhoe-miranda-cv-en.pdf", "permanent": false },
+    { "source": "/cv/es", "destination": "/cv/jhoe-miranda-cv-es.pdf", "permanent": false },
+    { "source": "/cursos", "destination": "/educacion", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

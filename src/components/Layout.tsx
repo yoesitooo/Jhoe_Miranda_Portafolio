@@ -9,10 +9,13 @@ import { Nav } from './Nav';
 
 export function Layout() {
   const { pathname } = useLocation();
+  // Only the first segment counts as "the page": opening /proyectos/<id> must not
+  // remount the projects grid or scroll to the top.
+  const page = pathname.split('/')[1] ?? '';
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [page]);
 
   return (
     <>
@@ -20,7 +23,7 @@ export function Layout() {
       <Flashlight />
       <Nav />
       {/* keyed by path so the page entrance animation replays on every navigation */}
-      <main key={pathname} className={pathname === '/' ? 'page page--home' : 'page'}>
+      <main key={page} className={page === '' ? 'page page--home' : 'page'}>
         <Outlet />
       </main>
       <Footer />

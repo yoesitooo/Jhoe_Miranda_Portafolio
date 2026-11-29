@@ -4,7 +4,7 @@ import { useI18n } from '../i18n/LangProvider';
 import { getSection } from '../lib/sections';
 
 const CERTIFICATES = getSection('/certificados');
-const COURSES = getSection('/cursos');
+const EDUCATION = getSection('/educacion');
 
 export function CertificatesPage() {
   const { t, content } = useI18n();
@@ -16,12 +16,12 @@ export function CertificatesPage() {
   );
 }
 
-export function CoursesPage() {
+export function EducationPage() {
   const { t, content } = useI18n();
   return (
     <div className="container">
-      <SectionHead section={COURSES} />
-      <CredGrid items={content.courses} emptyText={t('emptyCourses')} />
+      <SectionHead section={EDUCATION} />
+      <CredGrid items={content.education} emptyText={t('emptyEducation')} />
     </div>
   );
 }

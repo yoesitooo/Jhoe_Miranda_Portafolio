@@ -919,7 +919,7 @@ button.chip.is-on:hover {
 }
 .cred-dialog__list dd {
   color: var(--fg);
-  margin-top: 2px;
+  margin: 2px 0 0;
   font-size: 15px;
 }
 .project-dialog {
@@ -927,6 +927,11 @@ button.chip.is-on:hover {
   height: auto;
   max-height: 88vh;
   overflow-y: auto;
+}
+/* project/credential dialogs size to their content (max 88vh, then scroll);
+   .doc-dialog's fixed 88vh height would otherwise win, as it comes later */
+.doc-dialog.project-dialog {
+  height: fit-content;
 }
 .project-dialog .doc-dialog__bar {
   background: var(--bg-1);
@@ -959,6 +964,12 @@ button.chip.is-on:hover {
   white-space: pre-line;
   font-size: 15px;
   line-height: 1.65;
+}
+.project-dialog__highlights {
+  margin: 4px 0 0;
+}
+.project-dialog__highlights li {
+  font-size: 15px;
 }
 .project-dialog__actions {
   flex-wrap: wrap;

@@ -78,6 +78,34 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
           </div>
         )}
         <p className="project-dialog__summary">{project.summary || project.description}</p>
+        {Boolean(project.role || project.year || project.highlights?.length) && (
+          <dl className="cred-dialog__list">
+            {project.role && (
+              <div>
+                <dt>{t('role')}</dt>
+                <dd>{project.role}</dd>
+              </div>
+            )}
+            {project.year && (
+              <div>
+                <dt>{t('year')}</dt>
+                <dd>{project.year}</dd>
+              </div>
+            )}
+            {project.highlights && project.highlights.length > 0 && (
+              <div>
+                <dt>{t('highlights')}</dt>
+                <dd>
+                  <ul className="post__list project-dialog__highlights">
+                    {project.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+          </dl>
+        )}
         <Chips tags={project.tags} />
         <div className="project-dialog__actions">
           {project.live_url && (
