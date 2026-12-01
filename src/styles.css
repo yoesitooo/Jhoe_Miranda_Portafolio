@@ -112,37 +112,40 @@ p {
   background: var(--fg);
   color: var(--bg);
 }
+/* Soft light that follows the cursor. A fixed-size spot moved with transform
+   (composited, no repaint). Plain alpha over the dark page looks the same as
+   the original full-screen gradient with mix-blend-mode: screen. */
 .flashlight-glow {
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(
-    250px circle at var(--x, 50%) var(--y, 50%),
-    #ffffff0d 0%,
-    transparent 100%
-  );
-  mix-blend-mode: screen;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(250px circle at center, #ffffff0d 0%, transparent 100%);
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+/* Edge glow: eight thin canvases (glow + sparks on each side) positioned by JS. */
+.edge-glow-layer {
+  pointer-events: none;
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
 }
 .edge-glow {
   pointer-events: none;
-  z-index: 1000;
-  width: 100%;
-  height: 100%;
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
-.edge-glow.is-breathing {
-  animation: 4s ease-in-out infinite breathe;
-}
-@keyframes breathe {
-  0%,
-  to {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
+/* Behind an open dialog the background effects are covered anyway: the edge
+   glow pauses itself (see lib/modal.ts) and the flashlight is hidden. */
+html[data-modal] .flashlight-glow {
+  visibility: hidden;
 }
 .load-error {
   z-index: 200;
@@ -1383,10 +1386,10 @@ a.profile-row:hover {
   flex-direction: column;
   display: flex;
 }
+/* No backdrop blur: re-blurring the whole page on every scroll frame made
+   long dialogs lag. A slightly darker scrim gives the same separation. */
 .doc-dialog::backdrop {
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  background: #000000a6;
+  background: #000000c2;
 }
 @keyframes rise {
   0% {

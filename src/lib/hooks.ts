@@ -29,23 +29,33 @@ export function useScrolled(threshold: number): boolean {
 
 /**
  * 3D tilt + cursor spotlight for cards. Sets --mx/--my for the radial
- * highlight and rotates the element toward the pointer.
+ * highlight and rotates the element toward the pointer, at most once per frame.
  */
 export function useTilt(maxX = 8, maxY = 10) {
   const fine = useFinePointer();
   const reduced = useReducedMotion();
   if (!fine || reduced) return {};
+  let raf = 0;
+  let pending: { el: HTMLElement; x: number; y: number } | null = null;
+  const apply = () => {
+    raf = 0;
+    if (!pending) return;
+    const { el, x, y } = pending;
+    el.style.setProperty('--mx', `${x * 100}%`);
+    el.style.setProperty('--my', `${y * 100}%`);
+    el.style.transform = `perspective(1000px) translateY(-4px) rotateX(${(y - 0.5) * -maxX}deg) rotateY(${(x - 0.5) * maxY}deg)`;
+  };
   return {
     onMouseMove(e: MouseEvent<HTMLElement>) {
       const el = e.currentTarget;
       const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      el.style.setProperty('--mx', `${x * 100}%`);
-      el.style.setProperty('--my', `${y * 100}%`);
-      el.style.transform = `perspective(1000px) translateY(-4px) rotateX(${(y - 0.5) * -maxX}deg) rotateY(${(x - 0.5) * maxY}deg)`;
+      pending = { el, x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
+      if (!raf) raf = requestAnimationFrame(apply);
     },
     onMouseLeave(e: MouseEvent<HTMLElement>) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      pending = null;
       e.currentTarget.style.transform = '';
     },
   };

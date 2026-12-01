@@ -17,6 +17,34 @@ export function activateOnKey(open: () => void) {
   };
 }
 
+/** `/uploads/x.webp` → `/uploads/x-640.webp`, the card-sized version. */
+const thumbOf = (src: string) => src.replace(/\.webp$/, '-640.webp');
+
+/**
+ * Card cover: the 640px thumbnail where it is enough, the full image on wide or
+ * high-density screens. Falls back to the full image if there is no thumbnail.
+ */
+function CoverImage({ src }: { src: string }) {
+  const thumb = thumbOf(src);
+  if (thumb === src) return <img src={src} alt="" loading="lazy" decoding="async" />;
+  return (
+    <img
+      src={thumb}
+      srcSet={`${thumb} 640w, ${src} 1280w`}
+      sizes="(max-width: 880px) calc(100vw - 72px), 400px"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={(e) => {
+        const img = e.currentTarget;
+        if (img.src.endsWith(src)) return;
+        img.srcset = '';
+        img.src = src;
+      }}
+    />
+  );
+}
+
 export function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   const tilt = useTilt();
   const { t } = useI18n();
@@ -35,7 +63,7 @@ export function ProjectCard({ project, index, onOpen }: { project: Project; inde
       {...tilt}
     >
       <div className="project-card__cover">
-        {project.image ? <img src={project.image} alt="" loading="lazy" /> : <span>{project.id}</span>}
+        {project.image ? <CoverImage src={project.image} /> : <span>{project.id}</span>}
       </div>
       <div className="project-card__head">
         <h2 className="project-card__title">{project.title}</h2>
@@ -74,7 +102,7 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
       <div className="project-dialog__body">
         {project.image && (
           <div className="project-dialog__cover">
-            <img src={project.image} alt="" />
+            <img src={project.image} alt="" decoding="async" />
           </div>
         )}
         <p className="project-dialog__summary">{project.summary || project.description}</p>

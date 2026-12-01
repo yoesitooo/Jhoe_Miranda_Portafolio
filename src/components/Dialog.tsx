@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useI18n } from '../i18n/LangProvider';
+import { registerModal } from '../lib/modal';
 
 /**
  * Native <dialog> opened as modal on mount. Closes on Esc, on the ✕ button
@@ -25,7 +26,11 @@ export function Dialog({
     const dialog = ref.current;
     if (!dialog) return;
     dialog.showModal();
-    return () => dialog.close();
+    const unregister = registerModal();
+    return () => {
+      dialog.close();
+      unregister();
+    };
   }, []);
 
   return (

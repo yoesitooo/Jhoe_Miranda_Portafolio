@@ -33,7 +33,8 @@ Todo el contenido está en **[`src/content/data.ts`](src/content/data.ts)**: per
 
 | Qué | Dónde |
 |---|---|
-| Portadas de proyectos y certificados | `public/uploads/` (WebP, 16:9) |
+| Portadas de proyectos y certificados | `public/uploads/` (WebP 16:9, 1280 px). Opcional: una miniatura de 640 px con el mismo nombre y `-640` (p. ej. `lexai-640.webp`), que es la que cargan las tarjetas |
+| Imágenes para compartir | `public/og/<id-del-proyecto>.jpg` (1200×630) y `public/og.png` |
 | Hoja de vida en PDF | `public/cv/` (`cv_url` en `data.ts`, una por idioma) |
 | Textos de la interfaz | `src/i18n/strings.ts` |
 | Secciones y sus títulos | `src/lib/sections.ts` |
