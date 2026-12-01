@@ -928,10 +928,17 @@ button.chip.is-on:hover {
   max-height: 88vh;
   overflow-y: auto;
 }
-/* project/credential dialogs size to their content (max 88vh, then scroll);
-   .doc-dialog's fixed 88vh height would otherwise win, as it comes later */
+/* Project/credential dialogs size to their content, up to 88vh, and scroll
+   beyond that. .doc-dialog (later in this file) sets a fixed height, hides
+   overflow and turns the dialog into a flex column, which would clip or squash
+   long content, so those are overridden here with higher specificity. */
 .doc-dialog.project-dialog {
   height: fit-content;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.doc-dialog.project-dialog[open] {
+  display: block;
 }
 .project-dialog .doc-dialog__bar {
   background: var(--bg-1);
