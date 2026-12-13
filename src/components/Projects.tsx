@@ -1,8 +1,8 @@
-import type { CSSProperties, KeyboardEvent } from 'react';
+import type { KeyboardEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { author } from '../content/data';
 import type { Project } from '../content/types';
 import { useI18n } from '../i18n/LangProvider';
-import { useTilt } from '../lib/hooks';
 import { Dialog } from './Dialog';
 import { Icon } from './Icon';
 import { Chips } from './ui';
@@ -31,7 +31,7 @@ function CoverImage({ src }: { src: string }) {
     <img
       src={thumb}
       srcSet={`${thumb} 640w, ${src} 1280w`}
-      sizes="(max-width: 880px) calc(100vw - 72px), 400px"
+      sizes="(max-width: 700px) 90vw, 28vw"
       alt=""
       loading="lazy"
       decoding="async"
@@ -45,47 +45,34 @@ function CoverImage({ src }: { src: string }) {
   );
 }
 
-export function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
-  const tilt = useTilt();
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t } = useI18n();
   const isRepo = project.type === 'repo';
   const href = project.live_url || project.repo_url || (isRepo ? author.github_url : undefined);
 
   return (
-    <article
-      className="project-card"
-      style={{ '--i': index % 6 } as CSSProperties}
-      role="button"
-      tabIndex={0}
-      aria-label={t('viewSummary', { title: project.title })}
-      onClick={onOpen}
-      onKeyDown={activateOnKey(onOpen)}
-      {...tilt}
-    >
-      <div className="project-card__cover">
+    <article className="work-row">
+      <span className="work-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <div className="work-image">
         {project.image ? <CoverImage src={project.image} /> : <span>{project.id}</span>}
       </div>
-      <div className="project-card__head">
-        <h2 className="project-card__title">{project.title}</h2>
-        <span className="pill-mono">{project.category}</span>
+      <div className="work-text">
+        <p className="work-kind">{[project.category, project.year].filter(Boolean).join(' / ')}</p>
+        <h2>
+          <Link className="project-card" to={`/proyectos/${project.id}`} state={{ fromCatalog: true }}
+            aria-haspopup="dialog" aria-label={t('viewSummary', { title: project.title })}>
+            {project.title} <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </h2>
+        <p className="work-desc">{project.description}</p>
+        <Chips tags={project.tags} max={3} />
       </div>
-      <div className="project-card__foot">
-        <div className="project-card__meta">
-          <Chips tags={project.tags} max={3} />
-        </div>
-        {href && (
-          <a
-            className="project-card__link"
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${t(isRepo ? 'viewOnGithub' : 'viewLive')}: ${project.title}`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Icon name={isRepo ? 'github' : 'arrowUpRight'} size={14} />
-          </a>
-        )}
-      </div>
+      {href && (
+        <a className="work-external" href={href} target="_blank" rel="noopener noreferrer"
+          aria-label={`${t(isRepo ? 'viewOnGithub' : 'viewLive')}: ${project.title}`}>
+          <Icon name={isRepo ? 'github' : 'arrowUpRight'} size={22} />
+        </a>
+      )}
     </article>
   );
 }

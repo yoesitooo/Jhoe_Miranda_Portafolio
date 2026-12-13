@@ -1,6 +1,20 @@
 # SYSTEMS / IN MOTION
 
-## Fase 02 · Revisión visual
+## Fase 03 · Prototipo implementado
+
+**Experience abre la primera visita en escritorio y móvil.** La decisión del propietario en el [Issue #2](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/2) sustituye la preferencia de la fase 02, incluido su storyboard. Professional está disponible desde la cabecera, junto al idioma, descarga del CV e índice. La elección se guarda en `portfolio.mode`. Con almacenamiento bloqueado se mantiene en memoria durante la navegación y se vuelve a Experience al recargar.
+
+[Galería de las doce capturas y guía de revisión](phase-03/README.md)
+
+![Experience en español](phase-03/experience-1440-es.png)
+
+La portada oscura usa una abertura de 104 láminas SVG, con el radio interior y exterior modulados de forma independiente. El nombre y el oficio quedan en texto HTML. En móvil los proyectos y el CV preceden a la figura. La composición clara usa planos axonométricos y cabecera serif. Ambas geometrías originales son temporales mientras se selecciona el retrato autorizado.
+
+![Professional en español](phase-03/professional-1440-es.png)
+
+El catálogo comparte datos y diálogos con las dos portadas. Cada fila mantiene su número original incluso al filtrar. El título abre una URL de proyecto y la flecha exterior lleva al sitio o repositorio. Las capturas proceden de public/uploads. El índice nativo sustituye la barra inferior y los efectos de borde y cursor se retiran de la interfaz activa. Se conservan los enlaces directos sin introducción ni dependencia de WebGL.
+
+## Fase 02 · Revisión visual histórica
 
 [Encargo #1](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/1) · [Storyboard de seis capítulos, rutas y teclado](phase-02/storyboard.md) · [Registro](progress.md)
 

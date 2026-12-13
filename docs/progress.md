@@ -1,5 +1,16 @@
 # Registro de progreso
 
+## 2026-12-13 · Fase 03 · Prototipo editorial
+
+- [Issue #2](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/2) aprobado. Revisados Issue #1, instrucciones y documentos precedentes. Sin comentarios en #2 ni PR abiertos al inicio. Base 0620928 sincronizada en feat/cinematic-portfolio. **Experience predeterminado también en móvil**, por decisión del propietario.
+- Editorial implementó Home y los SVG. Interacción implementó Layout, selector persistente, salto al contenido, idioma e índice. QA preparó la automatización temporal. Integración ajustó tokens, catálogo, historial y filtros, ejecutó las pruebas y revisó capturas. [Galería y acceso local o por SSH privado](phase-03/README.md).
+- Chrome local con playwright-core aislado en node_modules, sin cambios en manifiesto ni lockfile. Pasaron las cuatro combinaciones de 1440 × 900 y 390 × 844 en ES/EN. Se comprobó primera visita, cambio con flechas, recarga, índice, cambio de idioma, dos PDF, cinco filtros, apertura de Relevo, cierre con Escape, retorno de foco y filtro y cierre con botón.
+- Pasaron los 13 enlaces directos en Professional, ID inválido, /cursos, ruta desconocida y simulación de almacenamiento bloqueado. En ES se recorrieron las siete páginas en ambos modos con movimiento reducido, incluidos diálogos de educación y certificados, a 320 × 720 y 720 × 450 DPR 2 sin desbordamiento horizontal detectado. Este último aproxima el área disponible al 200 % de 1440 × 900. No se usó zoom real, lector de pantalla ni dispositivo físico.
+- Durante integración se corrigió una llamada obsoleta a ProjectCard. Una ejecución leyó el recuento antes de estabilizarse la navegación. Se añadió espera explícita al cierre y al listado. Última corrida completa con ocho grupos aprobados, cero fallos y cero excepciones de página.
+- npm run build pasó con SITE_URL del README. Vite 8.4.0, 49 módulos. JS gzip 104,71 kB frente a 106,95 y CSS gzip 5,97 kB frente a 5,83. Ambos modos comparten paquete y cumplen los límites de 125 y 10 kB. Sin GSAP ni JS 3D. Persiste el aviso sobre extensiones para el futuro cargador nativo de Vite.
+- Se comprobaron títulos únicos, canonical, mapa del sitio, presencia de JSON-LD e imágenes OG en las 20 páginas generadas y las 13 portadas locales. Sin cambios de datos, traducciones existentes, PDF, configuración SEO o despliegue. No se probaron redirecciones en producción ni rendimiento en campo.
+- Sin bloqueos abiertos. Fase 04 pendiente de revisión visual y aprobación expresa.
+
 ## 2026-12-13 · Fase 02 · Entrega para revisión
 
 - Autorización expresa del propietario. Base c3bf956 en feat/cinematic-portfolio. Consultados [Issue #1](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/1), instrucciones y flujos del repositorio. Sin comentarios ni PR abiertos en la consulta inicial.
