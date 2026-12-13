@@ -1,5 +1,15 @@
 # Registro de progreso
 
+## 2026-12-13 · Fase 04 · Movimiento y regresión
+
+- [Issue #3](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/3) autorizado. Base f642d85 sincronizada, sin divergencia. Revisados los dos issues anteriores, el protocolo y la dirección de arte. Sin comentarios en #3 ni PR abiertos al inicio.
+- Editorial trabajó en Home y sus estilos. Movimiento implementó la secuencia. QA convirtió la prueba temporal en regresión versionada. Integración añadió el controlador, retorno de foco, pausa, mediciones y grabación. [Evidencias, reproducción y tabla completa](phase-04/README.md).
+- GSAP 3.15.1 fijado y verificado con npm ls, lockfile e integridad del registro. Carga diferida en Experience. La selección de proyectos conserva contenido original y rutas. No se incorporaron WebGL ni cambios de producción.
+- Se corrigió el 404 local de Vercel Analytics omitiendo su montaje solo en loopback. Una prueba rápida detectó que Escape cerraba el diálogo antes del regreso de Router. Ahora se cancela el cierre nativo y se libera el modal al desmontar. Pasaron los 11 grupos y la prueba de cinco ciclos de limpieza en la compilación final.
+- En el servidor de desarrollo, la primera comprobación no observó el indicador dentro del plazo. Al repetirla pasó la secuencia completa y se mantuvieron 39 oyentes globales en los cinco ciclos. La compilación de producción tuvo 36 estables. Se verificaron 20 títulos únicos, URL canónicas, sitemap, presencia de JSON-LD, imágenes sociales y portadas.
+- Build correcto, JS/CSS base 106,50/6,51 kB gzip, módulo adicional 45,09 kB. Experience alcanzó 56,5 fps en escritorio y 56,4 en móvil emulado. El objetivo de escritorio de 60 fps queda pendiente en hardware real. Persiste el aviso de extensiones del cargador nativo futuro de Vite. Sin pruebas físicas, lector de pantalla ni zoom real al 200 %.
+- Entrega en feat/cinematic-portfolio. Servidor local en 127.0.0.1:5173. Fase 05 en espera de aprobación expresa.
+
 ## 2026-12-13 · Fase 03 · Prototipo editorial
 
 - [Issue #2](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/2) aprobado. Revisados Issue #1, instrucciones y documentos precedentes. Sin comentarios en #2 ni PR abiertos al inicio. Base 0620928 sincronizada en feat/cinematic-portfolio. **Experience predeterminado también en móvil**, por decisión del propietario.

@@ -45,6 +45,15 @@
 .work-text .chip { font-family: var(--mono); border: 0; }
 .work-external { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-2); }
 .work-external:hover { background: var(--fg); color: var(--bg); }
+[data-mode="experience"] .project-dialog[open] .project-dialog__cover img {
+  animation: print-cover .45s var(--ease) both;
+}
+@keyframes print-cover {
+  from { clip-path: inset(0 0 18% 0); transform: scale(1.025); }
+  to { clip-path: inset(0); transform: none; }
+}
+[data-mode="professional"] .doc-dialog[open] { animation: quick-detail .14s ease-out; }
+@keyframes quick-detail { from { opacity: .8; } }
 @media (max-width: 700px) {
   .work-row { grid-template-columns: 1fr 44px; gap: 16px 8px; }
   .work-number { position: absolute; top: 22px; left: 0; color: var(--bg); background: var(--fg); padding: 6px 10px; }

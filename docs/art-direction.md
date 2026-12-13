@@ -1,5 +1,21 @@
 # SYSTEMS / IN MOTION
 
+## Fase 04 · Movimiento en Experience
+
+[Ver el recorrido grabado](phase-04/experience.mp4) · [Abrir la guía y mediciones](phase-04/README.md)
+
+![Retícula de inicio y máscara sobre el nombre](phase-04/identity.jpg)
+
+La primera visita comienza con una retícula de doce columnas. El indicador localizado describe el inicio de la secuencia sin porcentajes ficticios. Una máscara salvia recorre una copia decorativa del nombre. El encabezado real, los enlaces y el CV permanecen disponibles. La capa desaparece a los 1,10 s. La clave local `portfolio.identity.seen` evita repetirla. Con almacenamiento bloqueado el recuerdo dura hasta la recarga.
+
+La figura cambia de escala hasta 1,09 y se desplaza un 3 % al salir del encuadre. Los títulos avanzan 22 px con el desplazamiento nativo. En [Selected Work](phase-04/work-1440.jpg), LexAI ocupa la columna principal y SpecForge y Relevo forman el contrapunto. En [móvil](phase-04/work-390.jpg) el orden se conserva en una columna. Cada portada se descubre desde el borde inferior sin mover la descripción. Escape vuelve al enlace de origen cuando el visitante abrió el caso desde la selección.
+
+Professional conserva el índice editorial, las tres portadas y el catálogo. Usa transiciones CSS breves y una lista estática de tecnologías. En movimiento reducido se omiten la secuencia, el parallax y las transiciones. Las rutas y los datos son compartidos.
+
+### Contrato espacial
+
+El [controlador](../src/motion/useMotion.ts) vincula una capa a un contenedor y una etapa de React. Un futuro renderizador debe implementar `SpatialLayer`, recibir la pausa por pestaña oculta o diálogo y liberar recursos con `dispose()`. La [secuencia](../src/motion/sequence.ts) mide el avance de cada capítulo con ScrollTrigger, sin controlar la rueda ni fijar el contenido. La escena futura podrá leer progreso normalizado de esos hitos. Mantener la figura SVG y los controles HTML como alternativa si falla la carga del módulo. En esta fase no se carga WebGL.
+
 ## Fase 03 · Prototipo implementado
 
 **Experience abre la primera visita en escritorio y móvil.** La decisión del propietario en el [Issue #2](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/2) sustituye la preferencia de la fase 02, incluido su storyboard. Professional está disponible desde la cabecera, junto al idioma, descarga del CV e índice. La elección se guarda en `portfolio.mode`. Con almacenamiento bloqueado se mantiene en memoria durante la navegación y se vuelve a Experience al recargar.

@@ -6,6 +6,7 @@ import type { ProjectArea } from '../content/types';
 import { useI18n } from '../i18n/LangProvider';
 import type { StringKey } from '../i18n/strings';
 import { getSection } from '../lib/sections';
+import { useMotion } from '../motion/useMotion';
 import './projects.css';
 
 const SECTION = getSection('/proyectos');
@@ -26,6 +27,7 @@ export function ProjectsPage() {
   const navigate = useNavigate();
   const { state } = useLocation();
   const [filter, setFilter] = useState<Filter>('all');
+  const root = useMotion('catalog', filter);
 
   const open = projectId ? projects.find((p) => p.id === projectId) : undefined;
   const count = (f: Filter) => (f === 'all' ? projects.length : projects.filter((p) => p.areas.includes(f)).length);
@@ -38,7 +40,7 @@ export function ProjectsPage() {
   if (projectId && !open) return <Navigate to="/proyectos" replace />;
 
   return (
-    <div className="container catalog">
+    <div ref={root} className="container catalog">
       <SectionHead
         section={SECTION}
         docTitle={open?.title}
@@ -73,7 +75,7 @@ export function ProjectsPage() {
       )}
       {open && (
         <ProjectDialog key={open.id} project={open} onClose={() => {
-          if (state?.fromCatalog) navigate(-1);
+          if (state?.fromCatalog || state?.fromSelection) navigate(-1);
           else navigate('/proyectos', { replace: true });
         }} />
       )}

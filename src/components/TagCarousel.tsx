@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { StackItem } from '../content/types';
 import { useI18n } from '../i18n/LangProvider';
 import { useReducedMotion } from '../lib/hooks';
+import { useMode } from './Mode';
+import { isModalOpen, MODAL_EVENT } from '../lib/modal';
 
 function TagPill({ item }: { item: StackItem }) {
   const { kind } = useI18n();
@@ -21,7 +23,8 @@ function TagPill({ item }: { item: StackItem }) {
 export function TagCarousel({ items }: { items: StackItem[] }) {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const { mode } = useMode();
+  const reduced = useReducedMotion() || mode === 'professional';
   const [width, setWidth] = useState(0);
 
   useEffect(() => {
@@ -85,7 +88,7 @@ export function TagCarousel({ items }: { items: StackItem[] }) {
       raf = requestAnimationFrame(tick);
     };
     const start = () => {
-      if (raf || !visible || document.hidden) return;
+      if (raf || !visible || document.hidden || isModalOpen()) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };
@@ -100,12 +103,14 @@ export function TagCarousel({ items }: { items: StackItem[] }) {
       else stop();
     });
     io.observe(el);
-    const onVisibility = () => (document.hidden ? stop() : start());
+    const onVisibility = () => (document.hidden || isModalOpen() ? stop() : start());
+    window.addEventListener(MODAL_EVENT, onVisibility);
     document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       stop();
       io.disconnect();
+      window.removeEventListener(MODAL_EVENT, onVisibility);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [pills, rows, perRow, width, reduced]);

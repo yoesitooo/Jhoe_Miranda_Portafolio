@@ -3,6 +3,7 @@ import { useMode } from '../components/Mode';
 import { TagCarousel } from '../components/TagCarousel';
 import { useI18n } from '../i18n/LangProvider';
 import { SECTIONS } from '../lib/sections';
+import { useMotion } from '../motion/useMotion';
 import './home.css';
 
 // One blade per angular sample. Modulate the aperture independently of the rim.
@@ -52,7 +53,42 @@ function Study({ light }: { light: boolean }) {
   );
 }
 
+function SelectedWork() {
+  const { content: { projects }, lang, t } = useI18n();
+  const selected = projects.filter(p => ['lexai', 'specforge', 'relevo'].includes(p.id));
+  return (
+    <section className="folio-work" aria-labelledby="work-heading">
+      <header>
+        <span className="folio-meta" aria-hidden="true">04 / 06</span>
+        <h2 id="work-heading">{lang === 'es' ? 'Proyectos seleccionados' : 'Selected work'}</h2>
+        <Link to="/proyectos">{t('viewProjects')} <span aria-hidden="true">⟶</span></Link>
+      </header>
+      <div className="folio-spread">
+        {selected.map((project, index) => (
+          <Link className="folio-case" key={project.id} to={`/proyectos/${project.id}`} state={{ fromSelection: true }}
+            aria-label={t('viewSummary', { title: project.title })} aria-haspopup="dialog">
+            {project.image && (
+              <span className="folio-cover">
+                <img src={project.image} alt="" width="1280" height="720" loading="lazy" decoding="async"
+                  srcSet={`${project.image.replace('.webp', '-640.webp')} 640w, ${project.image} 1280w`}
+                  sizes={`(max-width: 720px) 90vw, ${index === 0 ? '55vw' : '30vw'}`} />
+              </span>
+            )}
+            <h3>
+              <span className="folio-meta">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
+              {project.title}
+              <span aria-hidden="true">↗</span>
+            </h3>
+            {index === 0 && <p>{project.description}</p>}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Home() {
+  const root = useMotion('identity');
   const { t, content, lang, section } = useI18n();
   const { mode } = useMode();
   const light = mode === 'professional';
@@ -61,11 +97,23 @@ export function Home() {
   const [role, focus] = author.bio.split(' · ');
 
   return (
-    <div className="container">
+    <div ref={root} className="container">
       <title>{`${author.name} — ${author.bio}`}</title>
       <section className={`folio folio--${mode}`}>
-        <p className="folio-kicker">{es ? '01 / 06   Identidad' : '01 / 06   Identity'}</p>
-        <h1>{author.name}</h1>
+        {!light && (
+          <div className="folio-grid" aria-hidden="true">
+            {Array.from({ length: 11 }, (_, i) => <i key={i} style={{ left: `${(i + 1) / 12 * 100}%` }} />)}
+            {Array.from({ length: 5 }, (_, i) => <b key={i} style={{ top: `${(i + 1) / 6 * 100}%` }} />)}
+          </div>
+        )}
+        <p className="folio-kicker">
+          {es ? '01 / 06   Identidad' : '01 / 06   Identity'}
+          {!light && <span className="folio-init" aria-hidden="true">{es ? 'Inicializando' : 'Initializing'}</span>}
+        </p>
+        <h1>
+          {author.name}
+          {!light && <span aria-hidden="true" className="folio-mask">{author.name}</span>}
+        </h1>
         <div className="folio-profile">
           <p className="folio-meta">{t('eyebrow')}</p>
           <p className="folio-role">{role}</p>
@@ -105,6 +153,7 @@ export function Home() {
         <h2>{t('aboutTitleA')}<em>{t('aboutTitleB')}</em></h2>
         <p>{author.description}</p>
       </section>
+      <SelectedWork />
       <section className="folio-stack">
         <h2 className="folio-meta">{t('stackTitle')}</h2>
         <TagCarousel items={stack} />

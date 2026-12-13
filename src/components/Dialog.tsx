@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useI18n } from '../i18n/LangProvider';
 import { registerModal } from '../lib/modal';
 
@@ -22,7 +22,7 @@ export function Dialog({
   const { t } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     dialog.showModal();
@@ -38,8 +38,10 @@ export function Dialog({
       ref={ref}
       className={className}
       aria-label={title}
-      onClose={(e) => {
-        if (!e.currentTarget.open) onClose();
+      onCancel={(e) => {
+        // Keep the modal active until Router finishes restoring its parent.
+        e.preventDefault();
+        onClose();
       }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();

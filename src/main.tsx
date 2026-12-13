@@ -37,6 +37,6 @@ createRoot(document.getElementById('root')!).render(
         </Routes>
       </BrowserRouter>
     </LangProvider>
-    <Analytics />
+    {!['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) && <Analytics />}
   </StrictMode>,
 );
