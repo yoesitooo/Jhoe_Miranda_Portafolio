@@ -1,6 +1,67 @@
 # SYSTEMS / IN MOTION
 
-Concepto provisional. La retícula conecta la trayectoria de Jhoe con los sistemas que construye. El visitante puede entrar por cualquier URL y leer el contenido completo sin esperar una introducción.
+## Fase 02 · Revisión visual
+
+[Encargo #1](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/1) · [Storyboard de seis capítulos, rutas y teclado](phase-02/storyboard.md) · [Registro](progress.md)
+
+**Recomendación para revisión.** Abrir en Professional con el índice de B. Permitir elegir Experience con el encuadre de A. Una misma retícula enlaza el retrato con los pórticos de Infrastructure, las relaciones entre tecnologías de Intelligence y el índice de Selected Work. En Trajectory, ese margen ordena las fechas. En Connection deja espacio para leer y contactar.
+
+### Referencia actual
+
+Capturas propias del inicio en la compilación de c3bf956. Solo se incluye la página pública. La fotografía actual procede del avatar enlazado en [data.ts](../src/content/data.ts). Las maquetas reservan su lugar mediante geometría hasta autorizar la fotografía definitiva.
+
+| Escritorio · 1440 × 900 | Móvil · 390 × 844 |
+| --- | --- |
+| ![Inicio español](phase-02/current/1440-es.png) | [Inicio español](phase-02/current/390-es.png) |
+| ![English home](phase-02/current/1440-en.png) | [English home](phase-02/current/390-en.png) |
+
+El inicio actual concentra cuatro acciones junto al perfil. Las secciones dependen de la barra superior en escritorio y de una franja desplazable en móvil. Mantener proyectos y CV antes de la imagen en pantallas estrechas y ofrecer el índice completo en flujo para que el último destino sea fácil de encontrar.
+
+### A · Experience
+
+![Nombre en dos líneas y estudio radial de retrato](phase-02/hero-a.svg)
+
+La diagonal de las líneas dirige la vista al centro del futuro retrato. Retícula de 12 columnas, siete para el nombre y cinco para el marco. En móvil, separar nombre y apellido en dos renglones y colocar el índice debajo de las acciones. El riesgo es relegar los enlaces profesionales. Mantener acceso al CV en la cabecera y al catálogo junto al oficio.
+
+### B · Professional
+
+![Cabecera editorial clara con índice de seis rutas](phase-02/hero-b.svg)
+
+Una cabecera serif ocupa el ancho de la página. Debajo, retrato, perfil e índice permiten comparar destinos sin comenzar un recorrido. En móvil, pasar el nombre a dos líneas y apilar oficio, acciones, índice y retrato. Probar primero el texto más largo en español al 200 % de zoom. Los SVG son composiciones originales estáticas en inglés, sin controles activos.
+
+### Un solo sistema de navegación
+
+Usar radios nativos localizados en Layout y recordar la selección en `portfolio.mode`, independiente de `lang`. Usar Professional en la primera visita. Experience solo amplía el inicio. Los enlaces directos tienen prioridad incluso con Experience guardado. Mantener Router, LangProvider, datos, diálogos y filtros compartidos. No interceptar el scroll. El [mapa](phase-02/storyboard.md) detalla los estados de foco y la recuperación sin almacenamiento.
+
+### Color y tipos
+
+| Función | Pareja |
+| --- | --- |
+| Fondo oscuro y superficie | #101010 y #262626 |
+| Papel y texto claro | #F2F1EC y #D9D8D2 |
+| Foco y selección sobre carbón | #B8C1A3 con indicador de forma |
+| Guías sin significado textual | #777873 |
+
+Probar [Inter](https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt) 700 para A y 400–500 a 16–18 px para lectura. Reservar [JetBrains Mono](https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt) 400 a 13–14 px para fechas e índices. Ambas familias ya se solicitan en index.html y tienen licencia SIL OFL 1.1. Si se alojan localmente, conservar avisos y licencias. Para B usar Georgia o Times New Roman instaladas en el sistema, con serif genérica de reserva, sin redistribuir archivos propietarios. Los SVG usan fuentes de sistema para facilitar la revisión.
+
+### Infrastructure · prueba de luz
+
+![Estudio de pórticos, hormigón y luz lateral](phase-02/blender/infrastructure.jpg)
+
+[Generador original en Blender](phase-02/blender/infrastructure.py). Desde su carpeta, ejecutar `blender -b --factory-startup --python-exit-code 1 -P infrastructure.py`. La sucesión de vanos y sombras permite leer profundidad sin animar la cámara. La numeración se pierde en la sombra derecha, por lo que los enlaces de Relevo y Horum Booking deben quedar en el DOM fuera de la imagen. Usar este fotograma como primera opción estática. No requiere modelos ni texturas de terceros.
+
+### Presupuesto propuesto para validar después
+
+| Medida | Límite y condición |
+| --- | --- |
+| Entrada Professional | JS ≤ 125 kB gzip, CSS ≤ 10 kB gzip, fuentes ≤ 100 kB, retrato ≤ 180 kB. Cero JS 3D. |
+| Experience | Carga diferida tras selección. JS adicional ≤ 300 kB gzip, escena inicial ≤ 1 MB de recursos, póster ≤ 150 kB. |
+| Respuesta | LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 en percentil 75 cuando haya datos de campo. |
+| Escena | Objetivos de 16,7 ms por cuadro en escritorio y 33,3 ms en móvil. Reducir resolución antes de pasar al póster si el coste persiste. |
+
+Medir por separado las transferencias con caché fría y el tiempo de cuadro durante el recorrido. Sin WebGL, ante pérdida de contexto o con movimiento reducido, conservar índice, texto, imágenes y enlaces HTML sin inicializar la escena. Pausar al abrir diálogos u ocultar la pestaña. Estas cifras son criterios de aceptación futuros.
+
+## Principios iniciales de fase 01
 
 | Capítulo | Composición | Movimiento con función |
 | --- | --- | --- |

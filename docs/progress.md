@@ -1,5 +1,15 @@
 # Registro de progreso
 
+## 2026-12-13 · Fase 02 · Entrega para revisión
+
+- Autorización expresa del propietario. Base c3bf956 en feat/cinematic-portfolio. Consultados [Issue #1](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/1), instrucciones y flujos del repositorio. Sin comentarios ni PR abiertos en la consulta inicial.
+- Editorial entregó [A](phase-02/hero-a.svg) y [B](phase-02/hero-b.svg). Movimiento entregó [seis capítulos y mapa de rutas](phase-02/storyboard.md). 3D entregó [script](phase-02/blender/infrastructure.py) y [render](phase-02/blender/infrastructure.jpg). Integración revisó los recursos, las etiquetas de los proyectos, las cuatro capturas y la [propuesta visual](art-direction.md).
+- Recomendación pendiente de decisión del propietario: B como acceso Professional predeterminado y A como Experience opcional. Fotografía definitiva pendiente de autorización. Los wireframes usan geometría temporal. No se implementaron controles ni escenas en la aplicación.
+- Chrome local sobre vite preview con ?lang=es y ?lang=en. Escritorio 1440 × 900. El ancho mínimo de ventana recortó la primera toma móvil. Se repitió en marco de 390 × 844 con movimiento reducido para evitar capturar la transición. PNG del área de página, sin interfaz privada. Son vistas responsive de inicio, no pruebas en dispositivos físicos.
+- Blender 5.3, Cycles CPU, 10 muestras, 6,1 s. JPG 1280 × 720 de 101 510 bytes. Aviso de caché de extensiones sin efecto sobre la salida. No se instalaron dependencias.
+- npm run build pasó con SITE_URL del README. Vite 8.4.0, 48 módulos, JS 106,95 kB y CSS 5,83 kB gzip. Persiste el aviso de importaciones de la fase 01. Métricas de campo, navegación interactiva del futuro selector y rendimiento WebGL pendientes de prototipo.
+- Sin bloqueos técnicos abiertos. Entrega limitada a docs. Fase 03 en espera de aprobación expresa.
+
 ## 2026-12-13 · Fase 01 · Integración y auditoría
 
 - Solicitud del propietario en conversación. Revisados README y flujos CI y Links. La búsqueda de tareas abiertas en GitHub no devolvió resultados. No existía AGENTS.md en la base.
