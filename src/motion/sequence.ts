@@ -13,7 +13,7 @@ function initialize() {
     .from('.folio-grid b', { scaleX: 0, transformOrigin: 'left', duration: .34, stagger: .036 }, .09)
     .to('.folio-init', { opacity: 1, duration: .12 }, .06)
     .to('.folio-mask', { clipPath: 'inset(0 0% 0 0%)', duration: .44 }, .14)
-    .from('.folio figure div', { scale: .967, transformOrigin: 'left center', duration: .84 }, .2)
+    .from('.stage-surface', { scale: .967, transformOrigin: 'center', duration: .84 }, .2)
     .to('.folio-grid', { opacity: 0, duration: .43 }, .55)
     .to('.folio-mask', { clipPath: 'inset(0 0% 0 100%)', duration: .54, ease: 'power2.inOut' }, .56)
     .to('.folio-init', { opacity: 0, duration: .2 }, .88);
@@ -21,11 +21,11 @@ function initialize() {
 
 /** Progress follows native vertical scroll directly, including keyboard jumps. */
 function chapters(root: HTMLElement) {
-  const portrait = root.querySelector('.folio figure');
+  const portrait = root.querySelector<HTMLElement>('.stage-surface');
   if (portrait) {
-    gsap.to('.folio figure svg', {
-      scale: 1.09, yPercent: 3, ease: 'none',
-      scrollTrigger: { trigger: portrait, start: 'top 12%', end: 'bottom top', scrub: true },
+    ScrollTrigger.create({
+      trigger: portrait, start: 'top 12%', end: 'bottom top',
+      onUpdate: ({ progress }) => { portrait.dataset.progress = progress.toFixed(4); },
     });
   }
 

@@ -4,3 +4,21 @@ dist
 *.log
 .DS_Store
 .claude/settings.local.json
+
+# Personal source material and private reconstruction outputs
+face-references*/
+face-references*.zip
+front.jpg
+three-quarter-*.jpg
+profile-*.jpg
+artistic-reference.jpg
+PortfolioAssets/
+private-face*/
+private-review/
+review-front.png
+review-profile.png
+review-three-quarter.png
+review-opposite.png
+*.npz
+*.glb
+*.blend*

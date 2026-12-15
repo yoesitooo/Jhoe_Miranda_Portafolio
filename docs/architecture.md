@@ -1,5 +1,16 @@
 # Auditoría de arquitectura · d8b551e
 
+## Decisión de fase 05 · Three.js directo
+
+Las consultas a npm confirmaron versiones de React Three Fiber 9 compatibles con React 19 y versiones de Drei 10 compatibles con Fiber 9. Se eligió Three.js 0.180.0 y tipos de la misma versión. Los tres estudios tienen un solo lienzo visible, shaders propios y uno o dos envíos de dibujo por cuadro en su estado inicial. No se requiere reconciliación de un árbol de objetos 3D ni controles externos. Si la composición futura requiere nodos declarativos compartidos, se puede reevaluar Fiber detrás del mismo componente.
+
+- [Stage](../src/experience/Stage.tsx) monta un póster y carga el [motor](../src/experience/runtime.ts) por importación dinámica solo en Experience con movimiento permitido. Cada estudio se carga por separado. El modo Professional normal conserva su figura editorial de la fase 03.
+- El motor recibe una señal de cancelación. Un ResizeObserver adapta la perspectiva al contenedor. IntersectionObserver, visibilitychange y los eventos del diálogo suspenden el bucle. La resolución se acota por densidad del dispositivo y se reduce tras varios cuadros lentos. El hilo de React solo recibe cambios de estado.
+- Identity usa el progreso de ScrollTrigger y la posición del puntero. Las vistas locales usan un control nativo de cámara. El tiempo animado se suspende al pausar. La pérdida de contexto conserva el póster y permite reintentar con un lienzo nuevo.
+- La limpieza cancela los cuadros y desconecta observadores, eventos, instancias, geometrías, materiales, texturas y contexto. Para retirar el prototipo se puede conservar únicamente el póster y eliminar la importación del motor. El contenido HTML no depende de WebGL.
+
+El inventario siguiente describe la base histórica anterior al prototipo.
+
 ## Flujo actual
 
 SPA con React 19, React Router 7, TypeScript estricto, Vite 8 y CSS global. `src/main.tsx` monta StrictMode, LangProvider, BrowserRouter y Layout, además de Vercel Analytics. Las páginas se importan de forma estática. No hay una dependencia 3D ni un gestor externo de estado. La compilación actual cubre el enrutamiento y las vistas previas sociales requeridas. Conservar este sistema evita reescribir rutas y despliegue.

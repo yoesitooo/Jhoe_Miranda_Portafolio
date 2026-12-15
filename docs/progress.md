@@ -1,5 +1,15 @@
 # Registro de progreso
 
+## 2026-12-15 · Fase 05 · Prototipos 3D
+
+- [Issue #4](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/4) aprobado sobre 32c791e, rama feat/cinematic-portfolio verificada sin divergencias antes y después de la pausa. Se conservaron roadmap, datos, rutas, PDF y configuración de producción.
+- Tres agentes trabajaron en archivos separados de Identity, Infrastructure e Intelligence. La cuota interrumpió la revisión adicional del agente de Intelligence después de escribir su módulo. Integración revisó su código y las tres escenas en Chrome, implementó el motor, su conexión con GSAP y los respaldos. Antigravity no se encontró disponible.
+- Identity se publica con escultura abstracta provisional y cuatro vistas. La revisión de material personal queda fuera del repositorio. Los otros dos estudios se habilitan por parámetros en loopback. [Grabación, capturas, métricas y reproducción](phase-05/README.md).
+- Se eliminaron títulos incrustados en los primeros pósteres, se ajustaron el contraste arquitectónico, la luz de las partículas y el espacio para controles en móvil. En una repetición de navegación rápida, un efecto de ruta podía cerrar el índice recién abierto. Se sustituyó por cierre directo al elegir enlace y escucha del historial.
+- Build y comprobación de 20 HTML SEO correctos. Tras el ajuste de navegación pasaron dos corridas completas de 11 grupos, con 13 enlaces de proyecto y ambos CV. La prueba de movimiento registró 39 oyentes globales estables durante cinco ciclos. Las nueve combinaciones de escenas y tamaños pasaron las comprobaciones de recursos y recuperación de WebGL. Se probaron el respaldo estático y el servidor de desarrollo en perfil limpio.
+- En escritorio las escenas registraron 56,5–56,8 fps sobre la RTX 4060, por debajo de los 60 fps buscados. Pendientes mediciones de VRAM real, teléfonos físicos, lector de pantalla y zoom nativo. Continúa la advertencia de Vite sobre las extensiones del futuro cargador. Sin bloqueos para revisar el prototipo público.
+- Fase 06 pendiente de autorización expresa. Sin fusión ni publicación en producción.
+
 ## 2026-12-13 · Fase 04 · Movimiento y regresión
 
 - [Issue #3](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/3) autorizado. Base f642d85 sincronizada, sin divergencia. Revisados los dos issues anteriores, el protocolo y la dirección de arte. Sin comentarios en #3 ni PR abiertos al inicio.

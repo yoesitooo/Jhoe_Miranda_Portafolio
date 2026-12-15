@@ -12,8 +12,9 @@ async function run() {
   try {
     console.log('Chrome', browser.version());
     for (const [width,height] of [[1440,900],[390,844]]) {
-      for (const mode of ['professional','experience']) {
-        const context = await browser.newContext({baseURL, viewport:{width,height}});
+      for (const mode of process.argv.includes('--static') ? ['static'] : ['professional','experience']) {
+        const context = await browser.newContext({baseURL, viewport:{width,height},
+          reducedMotion:mode==='static'?'reduce':'no-preference'});
         const page = await context.newPage();
         if (mode === 'professional') {
           await page.addInitScript(() => localStorage.setItem('portfolio.mode','professional'));
@@ -21,13 +22,17 @@ async function run() {
         const requests = [];
         page.on('request', req => requests.push(req.url()));
         await page.goto('/?lang=es', {waitUntil:'domcontentloaded'});
-        await page.locator('[data-mode='+mode+'] h1').waitFor();
+        await page.locator('[data-mode='+(mode==='static'?'experience':mode)+'] h1').waitFor();
         await page.waitForTimeout(1600);
         const assets = requests.filter(url => url.startsWith(baseURL+'/assets/')).map(url => new URL(url).pathname);
         const chunks = Object.fromEntries(assets.filter(a => /\.(js|css)$/.test(a)).map(a =>
           [a, gzipSync(readFileSync('dist'+a)).length]));
         const motion = assets.some(a => /sequence|gsap/i.test(a));
         if (!process.env.BASELINE) assert.equal(motion, mode === 'experience');
+        if (!process.env.BASELINE) {
+          assert.equal(assets.some(a=>/\/(runtime|identity)-/.test(a)), mode==='experience');
+          assert.ok(!assets.some(a=>/\/(infrastructure|intelligence)-/.test(a)));
+        }
         const coldRequests = requests.length;
         const samples = await page.evaluate(() => new Promise(resolve => {
           const deltas = [];

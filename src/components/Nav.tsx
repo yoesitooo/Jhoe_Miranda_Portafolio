@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useI18n } from '../i18n/LangProvider';
 import { SECTIONS } from '../lib/sections';
 import { Dialog } from './Dialog';
@@ -17,8 +17,12 @@ export function Nav() {
   const copy = labels[lang];
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const { key } = useLocation();
-  useEffect(() => setOpen(false), [key]);
+  // Links close synchronously. A delayed route effect can close a newly opened index.
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener('popstate', close);
+    return () => window.removeEventListener('popstate', close);
+  }, []);
   const links = [{ path: '/', label: t('home') }, ...SECTIONS.map(s => ({ path: s.path, label: section(s).label }))];
 
   return (

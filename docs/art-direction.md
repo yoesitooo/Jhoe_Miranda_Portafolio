@@ -1,5 +1,19 @@
 # SYSTEMS / IN MOTION
 
+## Fase 05 · Estudios espaciales
+
+[Galería, vídeo y pruebas](phase-05/README.md)
+
+![Identity en Experience](phase-05/identity-1440.jpg)
+
+**Identity.** Una superficie continua se pliega alrededor de una abertura descentrada. El brillo rasante, las estrías y el borde frío permiten distinguir sus caras durante el movimiento de cámara. Los botones cambian la lectura de la forma entre grafito, malla, nube de puntos y fragmentos. La forma abstracta está rotulada como provisional. El prototipo público no utiliza la reconstrucción personal.
+
+**Infrastructure.** El [estudio de Blender](phase-02/blender/infrastructure.py) se reconstruyó con geometría instanciada en Three.js. La separación de 4,2 m entre ejes establece el ritmo del recorrido. Las tuberías cruzan las vigas y los números de servicio identifican los vanos. La luz lateral se calcula proyectando cada punto hacia las aberturas. Se ensanchan las penumbras con la distancia y se atenúa el contraste en profundidad.
+
+**Intelligence.** Cuatro arcos cúbicos siguen las etiquetas de los proyectos en el orden LexCo, Python, SpecForge, LLM y LexAI. Las curvas comparten tangentes en las uniones. El campo se estrecha en cada nodo y se despliega en 128 filamentos entre nodos. Sobre los filamentos viajan 36 000 partículas. Las diferencias de densidad y foco dependen de la distancia a cámara. En vertical el conjunto gira para aprovechar el alto de la pantalla.
+
+Solo Identity se integra en el inicio. Infrastructure e Intelligence tienen controles de cámara para revisión local y quedan separadas del recorrido profesional. La narrativa entre capítulos sigue reservada para fase 06.
+
 ## Fase 04 · Movimiento en Experience
 
 [Ver el recorrido grabado](phase-04/experience.mp4) · [Abrir la guía y mediciones](phase-04/README.md)
