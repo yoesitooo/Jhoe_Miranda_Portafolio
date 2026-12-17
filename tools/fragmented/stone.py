@@ -1,4 +1,4 @@
-"""Blender 5.3 background. Pass source NPZ and a separate output directory after --."""
+﻿"""Blender 5.3 background. Pass source NPZ and a separate output directory after --."""
 import itertools
 import sys, math, random
 from pathlib import Path
@@ -29,6 +29,17 @@ def solid(vertices, triangles):
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    if 'P' in data:
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        if sum(f.normal.y*f.calc_area() for f in bm.faces)>0:
+            bmesh.ops.reverse_faces(bm,faces=list(bm.faces))
+        face = make('surface',bm)
+        simplify(face, min(1, 35000/len(face.data.polygons)))
+        bm = bmesh.new()
+        bm.from_mesh(face.data)
+        bpy.data.objects.remove(face,do_unlink=True)
+        # Preserve the front. Recess a duplicate along depth and bridge the rim.
+        return make('shell',bm)
     bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
     return make('solid', bm)
@@ -39,8 +50,12 @@ def simplify(obj, ratio):
     mod.use_collapse_triangulate = True
     bpy.ops.object.modifier_apply(modifier=mod.name)
 
-base = solid(data['points'],data['faces'])
-simplify(base, min(1, 20600/len(base.data.polygons)))
+mask = 'P' in data
+if mask:
+    base = solid(data['P'],data['T'])
+else:
+    base = solid(data['points'],data['faces'])
+    simplify(base, min(1, 20600/len(base.data.polygons)))
 base.hide_render = True
 center = sum(map(Vector,base.bound_box),Vector())/8
 print('BASE',len(base.data.polygons),base.dimensions,flush=True)
@@ -101,6 +116,13 @@ def fracture(label,count,gap,wear):
             continue
         if min((v-q).length for q in sites)>.41/count**.26:
             sites.append(v)
+    if mask:
+        # A wide central cell shields the features. Tilt side planes only slightly.
+        sites = [Vector((0,0,0))]
+        for k in range(count-1):
+            a = (k+rng.uniform(-.26,.26))*math.tau/(count-1)
+            r = rng.uniform(.525,.61)
+            sites.append(Vector((cos(a)*r,rng.uniform(-.014,.014),sin(a)*r*1.13)))
     source = bmesh.new()
     source.from_mesh(base.data)
     # Retain the connected exterior, discard sealed voxel cavities.
@@ -124,30 +146,49 @@ def fracture(label,count,gap,wear):
     bpy.ops.object.select_all(action='DESELECT')
     pieces = []
     for i,p in enumerate(sites):
-        # Build a convex tool from intersections of triples of bisector planes.
-        planes = [(np.array((q-p).normalized()), np.array((q+p)*.5)) for q in sites if q!=p]
-        planes += [(axis,axis*2) for axis in np.vstack([np.eye(3),-np.eye(3)])]
-        N = np.array([a for a,b in planes])
-        D = np.array([a@b-gap*.5 for a,b in planes])
-        idx = np.array(list(itertools.combinations(range(len(N)),3)))
-        idx = idx[abs(np.linalg.det(N[idx]))>1e-7]
-        pts = np.linalg.solve(N[idx],D[idx][...,None])[...,0]
-        pts = pts[(pts@N.T<=D+1e-6).all(axis=1)]
-        tool = bmesh.new()
-        for point in pts: tool.verts.new(point)
-        bmesh.ops.convex_hull(tool,input=list(tool.verts))
-        bmesh.ops.recalc_face_normals(tool,faces=list(tool.faces))
-        cutter = make('tool',tool)
-        obj = make('cut',source.copy())
-        mod = obj.modifiers.new('Intersection','BOOLEAN')
-        mod.operation = 'INTERSECT'
-        mod.solver = 'MANIFOLD'
-        mod.object = cutter
-        bpy.ops.object.modifier_apply(modifier=mod.name)
-        bm = bmesh.new()
-        bm.from_mesh(obj.data)
-        bpy.data.objects.remove(cutter,do_unlink=True)
-        bpy.data.objects.remove(obj,do_unlink=True)
+        if mask:
+            bm = source.copy()
+            for q in sorted(sites,key=lambda q:(q-p).length):
+                if p==q: continue
+                n = (q-p).normalized()
+                bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                    plane_co=(q+p)*.5-n*gap*.5,plane_no=n,dist=1e-7,clear_outer=True)
+            bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+            if not bm.faces:
+                bm.free()
+                continue
+            rim = [(e.verts[0],e.verts[1]) for e in bm.edges if e.is_boundary]
+            back = {v:bm.verts.new(v.co+Vector((0,.058,0))) for v in list(bm.verts)}
+            for f in list(bm.faces):
+                bm.faces.new([back[v] for v in reversed(f.verts[:])])
+            for a,b in rim:
+                bm.faces.new([a,b,back[b],back[a]])
+            bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        else:
+            # Build a convex tool from intersections of triples of bisector planes.
+            planes = [(np.array((q-p).normalized()), np.array((q+p)*.5)) for q in sites if q!=p]
+            planes += [(axis,axis*2) for axis in np.vstack([np.eye(3),-np.eye(3)])]
+            N = np.array([a for a,b in planes])
+            D = np.array([a@b-gap*.5 for a,b in planes])
+            idx = np.array(list(itertools.combinations(range(len(N)),3)))
+            idx = idx[abs(np.linalg.det(N[idx]))>1e-7]
+            pts = np.linalg.solve(N[idx],D[idx][...,None])[...,0]
+            pts = pts[(pts@N.T<=D+1e-6).all(axis=1)]
+            tool = bmesh.new()
+            for point in pts: tool.verts.new(point)
+            bmesh.ops.convex_hull(tool,input=list(tool.verts))
+            bmesh.ops.recalc_face_normals(tool,faces=list(tool.faces))
+            cutter = make('tool',tool)
+            obj = make('cut',source.copy())
+            mod = obj.modifiers.new('Intersection','BOOLEAN')
+            mod.operation = 'INTERSECT'
+            mod.solver = 'MANIFOLD'
+            mod.object = cutter
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            bm = bmesh.new()
+            bm.from_mesh(obj.data)
+            bpy.data.objects.remove(cutter,do_unlink=True)
+            bpy.data.objects.remove(obj,do_unlink=True)
         bmesh.ops.triangulate(bm,faces=list(bm.faces))
         if len(bm.faces)<4 or abs(bm.calc_volume())<.00002:
             bm.free()
@@ -169,6 +210,9 @@ def fracture(label,count,gap,wear):
     source.free()
     print('PIECES',label,len(pieces),flush=True)
     bpy.ops.export_scene.gltf(filepath=str(out/(label+'.glb')),export_format='GLB',use_selection=True,export_materials='NONE',export_yup=True)
+    if mask:
+        for ob in pieces: bpy.data.objects.remove(ob,do_unlink=True)
+        return
     for name,degrees in [('front',0),('three-quarter',42),('profile',90)]:
         a = math.radians(degrees)
         aim(cam,center.x+4*sin(a),center.y-4*cos(a),center.z)
@@ -181,6 +225,10 @@ def fracture(label,count,gap,wear):
     for ob in pieces:
         bpy.data.objects.remove(ob,do_unlink=True)
 
-fracture('A',12,.008,.003)
-fracture('B',31,.006,.006)
-fracture('C',48,.011,.014)
+if mask:
+    fracture('study14',14,.003,0)
+    fracture('study21',21,.003,0)
+else:
+    fracture('A',12,.008,.003)
+    fracture('B',31,.006,.006)
+    fracture('C',48,.011,.014)

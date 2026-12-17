@@ -1,5 +1,19 @@
 # Registro de progreso
 
+## Cierre técnico de fase 05 · Fragmented Identity
+
+El propietario aprobó Máscara 01 y autorizó su uso en una revisión local de Experience. La publicación del modelo sigue pendiente de permiso expreso. [Issue #4](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/4). Base a42b7c3.
+
+- Se verificó el respaldo mediante SHA-256. Los cortes de la primera prueba dejaron bordes abiertos. Se corrigió el procedimiento cortando la superficie antes de cerrar cada reverso. Los dos GLB finales pasaron el recuento de dos caras por arista tras reunir posiciones coincidentes.
+- Una celda central amplia protege las facciones. Se eligieron 14 piezas para el primer pase y 21 para comparar el ritmo de las juntas exteriores. La revisión del parecido y de la mandíbula en movimiento corresponde al propietario.
+- La secuencia de 16 s utiliza poses de reposo, trayectorias escalonadas y un avance normalizado reversible. Termina con una abertura entre dos filas. No se vinculó al desplazamiento ni se modificó Infrastructure.
+- El [visor privado](../tools/fragmented/preview.mjs) sustituye Identity durante una compilación separada. La compilación normal conserva la escultura provisional. Sin cambios de contenido, rutas, dependencias o producción. No subir la carpeta de salida, los datos de entrada, las capturas ni el vídeo.
+- Pasaron npm run build, regression.cjs y motion.cjs. Chrome local reprodujo ambos modelos. Tras retroceder y regresar al mismo tiempo, la captura del lienzo ensamblado coincidió píxel por píxel. En 1440 × 900 se midieron 56 callbacks de animación por segundo durante 2,5 s, una llamada en el pase principal y contadores de geometrías y texturas en cero al cambiar de estudio. Se verificó el ancho emulado de 390 px, la alternativa estática y Professional. Sin medición de VRAM ni teléfono físico.
+- La inspección automática cubrió encuadre y exposición por muestreo. FFmpeg decodificó los 480 fotogramas de la grabación local H.264 a 30 fps. El vídeo usa pasos fijos del visor y no mide el rendimiento en vivo.
+- Los GLB pesan 1,69 y 1,78 MB sin comprimir. Se priorizó el relieve en esta revisión y queda pendiente alcanzar 1 MB antes de considerar distribución pública. Vite advierte del tamaño del módulo Three.js diferido en la compilación privada y de importaciones sin extensión en la configuración existente.
+
+Fase 05 finalizada técnicamente. Fase 06 detenida.
+
 ## 2026-12-17 · Corrección de fase 05 · Fragmented Identity
 
 Sobre 6dd1230, [Issue #4](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/4). El propietario pidió sustituir el tratamiento realista por piedra fragmentada. Se conserva el original y se separa la revisión privada del sitio. El agente de visor preparó Three.js y GSAP. Integración preparó los cortes, iluminación, exportación y pruebas.
