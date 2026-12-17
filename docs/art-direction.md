@@ -1,5 +1,13 @@
 # SYSTEMS / IN MOTION
 
+## Fase 05 · Fragmented Identity · Revisión privada
+
+La nueva dirección de Identity trata el retrato como piedra tallada. La luz lateral debe revelar el relieve de los párpados, la boca y la línea del cabello incluso sin color humano. Las juntas atraviesan el volumen. Concentrar las fracturas en la periferia para conservar la lectura frontal.
+
+Comparar Monolito (masas grandes), Falla (ritmo irregular) y Erosión (desgaste más acusado) en frontal, perfil y tres cuartos. Revisar la silueta en suspensión, la continuidad de los rasgos al ensamblar y el espacio entre piezas al abrir el umbral. El propietario elegirá la variante. Publicar una representación personal exige autorización adicional.
+
+El estudio abstracto siguiente sigue en el sitio público mientras dura la revisión.
+
 ## Fase 05 · Estudios espaciales
 
 [Galería, vídeo y pruebas](phase-05/README.md)

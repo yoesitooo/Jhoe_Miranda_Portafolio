@@ -22,3 +22,10 @@ review-opposite.png
 *.npz
 *.glb
 *.blend*
+fragmented/
+!tools/fragmented/
+tools/fragmented/*.html
+tools/fragmented/*.png
+[ABC]-front.png
+[ABC]-profile.png
+[ABC]-three-quarter.png

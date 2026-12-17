@@ -1,5 +1,13 @@
 # Registro de progreso
 
+## 2026-12-17 · Corrección de fase 05 · Fragmented Identity
+
+Sobre 6dd1230, [Issue #4](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/4). El propietario pidió sustituir el tratamiento realista por piedra fragmentada. Se conserva el original y se separa la revisión privada del sitio. El agente de visor preparó Three.js y GSAP. Integración preparó los cortes, iluminación, exportación y pruebas.
+
+- Se descartaron los primeros cortes con bordes abiertos. La envolvente unificada y las intersecciones booleanas de celdas Voronoi en Blender 5.3 produjeron 12, 30 y 46 piezas cerradas. Se corrigió el encuadre de tres cuartos.
+- Chrome sin conexión cargó tres variantes y nueve imágenes. Se probaron los cinco estados y el inicio de reproducción. Una llamada en el pase principal por variante con BatchedMesh, sin incluir sombras. A 390 px de ancho no se detectó desbordamiento. Estos datos no certifican FPS, memoria física ni rendimiento en teléfono.
+- Solo se publican herramientas y documentación. Sin cambios en src, public o dependencias de la aplicación. La evaluación de parecido, la elección y cualquier uso público quedan pendientes. Fase 06 detenida.
+
 ## 2026-12-15 · Fase 05 · Prototipos 3D
 
 - [Issue #4](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/4) aprobado sobre 32c791e, rama feat/cinematic-portfolio verificada sin divergencias antes y después de la pausa. Se conservaron roadmap, datos, rutas, PDF y configuración de producción.
