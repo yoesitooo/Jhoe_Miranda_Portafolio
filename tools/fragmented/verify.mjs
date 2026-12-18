@@ -12,9 +12,9 @@ function faces(mesh){
  const list=[]
  for(let i=0;i<g.index.count;i+=3){
  const ids=[0,1,2].map(k=>vertex(g.index.getX(i+k)))
- list.push([0,1,2].map(k=>[...ids.slice(k),...ids.slice(0,k)].join('/')).sort()[0])
+ list.push([0,1,2].map(k=>[...ids.slice(k),...ids.slice(0,k)].join('/')).sort((a,b)=>a.localeCompare(b))[0])
  }
- return list.sort()
+ return list.sort((a,b)=>a.localeCompare(b))
 }
 for(const file of ['study14.glb','study21.glb']){
  const a=await read(file),b=await read((process.argv.includes('--candidate')?'candidate/':'journey/')+file)

@@ -51,4 +51,4 @@ async function capture(){
     assert.equal((await done)[0],0)
   }finally{encoder?.stdin.end();await b.close()}
 }
-capture()
+capture().catch(error=>{ console.error(error); process.exitCode=1 })

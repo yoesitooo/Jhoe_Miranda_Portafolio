@@ -78,7 +78,8 @@ async function capture() {
       await page.locator('.folio-case:focus').waitFor();
       await page.waitForTimeout(700);
       await cdp.send('Page.stopScreencast');
-      const nearest = frames.reduce((a,b)=>Math.abs(a.time-intro)<Math.abs(b.time-intro)?a:b);
+      if (!frames.length) throw Error("No frames captured");
+      const nearest = frames.reduce((a,b)=>Math.abs(a.time-intro)<Math.abs(b.time-intro)?a:b,frames[0]);
       fs.writeFileSync(dir+'/identity.jpg',Buffer.from(nearest.data,'base64'));
       for (const [width,height] of [[1440,900],[390,844]]) {
         await page.setViewportSize({width,height});

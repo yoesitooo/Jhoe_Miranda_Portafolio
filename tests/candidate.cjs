@@ -45,4 +45,4 @@ fs.mkdirSync(dir, {recursive:true})
       console.log('public',w)
     }
   } finally {await b.close()}
-})()
+})().catch(error=>{ console.error(error); process.exitCode=1 })

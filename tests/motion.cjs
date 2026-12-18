@@ -19,7 +19,7 @@ async function run() {
         const { listeners } = await cdp.send('DOMDebugger.getEventListeners',{objectId:result.objectId});
         keys.push(...listeners.map(l=>expression+':'+l.type));
       }
-      return keys.sort();
+      return keys.sort((a,b)=>a.localeCompare(b));
     }
     const triggers = n => page.locator('[data-triggers="'+n+'"]').waitFor();
     const choose = m => page.locator('input[value="'+m+'"]').check();

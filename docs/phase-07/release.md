@@ -26,3 +26,7 @@ El alcance actual termina en una solicitud de cambios en borrador. No se ha auto
 Ante pantalla vacía, enlaces directos rotos, error de recursos esenciales, bloqueo de navegación o exposición de material privado, detener la promoción. Si ya se publicó, devolver el dominio al último deployment estable desde el historial de Vercel y comprobar el SHA servido. Repetir las pruebas de entrada, ruta profunda, CV y consola en una sesión nueva. Si falla la reversión del dominio, reconstruir el SHA estable en el mismo proyecto con sus variables verificadas.
 
 Registrar la incidencia y corregir la rama mediante una PR de reversión del cambio responsable, sin reescribir historial. Una reversión de dominio no retira archivos de URLs de preview, Git ni cachés. Ante exposición, restringir esos accesos, retirar artefactos, solicitar purga y avisar al propietario inmediatamente. No incluir material sensible en el informe.
+
+## Integraciones detectadas en la PR
+
+Al publicar f5d71f6, dos integraciones de Vercel crearon previews automáticas. Ambos dominios principales seguían sirviendo index-DbO58e1I.js. La corrección posterior desactiva las publicaciones automáticas de feat/cinematic-portfolio mediante [git.deploymentEnabled](https://vercel.com/docs/project-configuration/git-configuration). No afecta a main ni elimina previews anteriores. Revisar ambas integraciones antes de autorizar una promoción y confirmar cuál debe atender el dominio canónico.

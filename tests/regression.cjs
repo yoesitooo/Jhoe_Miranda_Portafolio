@@ -1,14 +1,9 @@
 // Node 24, playwright-core on NODE_PATH, local Chrome and a running Vite preview.
 // BASE_URL and CHROME_PATH override the preview URL and Chrome executable.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const { projects } = require('../src/content/data.ts');
 const { visibleRepository } = require('../src/lib/availability.ts');
 
-const tmp = path.resolve(__dirname, '../node_modules/.regression-temp');
-fs.mkdirSync(tmp, { recursive: true });
-process.env.TEMP = process.env.TMP = process.env.TMPDIR = tmp;
 const { chromium } = require('playwright-core');
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const origin = new URL(baseURL).origin;

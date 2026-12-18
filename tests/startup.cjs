@@ -62,7 +62,7 @@ async function run(limited, width, repeat){
     if(soak){
       const samples=[]
       const gpu=[]
-      const monitor=spawn('nvidia-smi',['--query-gpu=utilization.gpu,memory.used','--format=csv,noheader,nounits','-l','1'],{windowsHide:true})
+      const monitor=spawn('C:/Windows/System32/nvidia-smi.exe',['--query-gpu=utilization.gpu,memory.used','--format=csv,noheader,nounits','-l','1'],{windowsHide:true})
       monitor.stdout.on('data',buf=>{for(const line of buf.toString().trim().split('\n')){
         const pair=line.split(',').map(Number)
         if(pair.length===2)gpu.push(pair)
@@ -112,4 +112,4 @@ async function run(limited, width, repeat){
     for(let i=1;i<=2;i++)await run(false,width,i)
     if(!headed)await run(true,width,1)
   }
-})()
+})().catch(error=>{ console.error(error); process.exitCode=1 })

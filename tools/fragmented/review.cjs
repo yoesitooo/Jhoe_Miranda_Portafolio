@@ -62,4 +62,4 @@ async function run(){
  assert.equal(errors.length,0)
  }finally{await b.close()}
 }
-run()
+run().catch(error=>{ console.error(error); process.exitCode=1 })

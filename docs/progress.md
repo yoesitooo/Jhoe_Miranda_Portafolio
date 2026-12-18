@@ -9,6 +9,7 @@ El propietario aprobó la fase 06 y autorizó el [Issue #6](https://github.com/y
 - La primera iteración conservaba una pausa de rasterización de hasta 180 ms entre presentaciones. Al precalcular las sombras editoriales se pasó de 28 pérdidas en cuatro primeras idas de la fase 06 a una en las cuatro finales. Media del compositor de 54,85 a 56,56 FPS en RTX 4060. Persisten tareas largas al abrir. No se certifican 60 FPS.
 - La repetición de 15 ciclos sin retener referencias de automatización mantuvo 778 nodos y 250 escuchas. Pasaron build, SEO, regresión, movimiento, escenas, accesibilidad y continuidad. Antigravity revisó cuatro de las 33 capturas públicas. La grabación privada de 37,30 s se decodificó completa sin intervalos negros detectados de 150 ms o más.
 - Pendientes de revisión humana, pantalla y móvil físicos, lectura audible, destinos externos, contraste sobre partículas y decisión explícita sobre la publicación facial. El candidato queda para revisión en borrador, sin fusión ni despliegue autorizado.
+- [PR #7](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/pull/7) abierta en borrador. Vercel generó dos previews automáticas del código público en f5d71f6. Se añadió una exclusión de la rama para los siguientes pushes. Se corrigieron 16 hallazgos de SonarCloud en herramientas y pruebas. Se repitieron regresión, movimiento y verificación geométrica, con rechazo explícito de un destino de empaquetado dentro del repositorio.
 
 ## Fase 06 · Integración narrativa
 

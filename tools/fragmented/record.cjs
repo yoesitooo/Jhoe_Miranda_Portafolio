@@ -59,4 +59,4 @@ async function capture(){
   assert.equal((await done)[0],0)
   console.log('Captured frames',frames.length)
 }
-capture()
+capture().catch(error=>{ console.error(error); process.exitCode=1 })

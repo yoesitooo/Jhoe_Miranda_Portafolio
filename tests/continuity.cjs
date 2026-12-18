@@ -60,4 +60,4 @@ async function run(){
     }
   }finally{await browser.close()}
 }
-run()
+run().catch(error=>{ console.error(error); process.exitCode=1 })

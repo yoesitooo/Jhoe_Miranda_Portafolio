@@ -2,7 +2,10 @@ import { build } from 'vite'
 import { readFileSync, writeFileSync, realpathSync } from 'node:fs'
 import { resolve, relative, isAbsolute } from 'node:path'
 
-const out = realpathSync(process.argv[2])
+const out = realpathSync('../PortfolioAssets/fragmented')
+if (process.argv[2] && realpathSync(process.argv[2]) !== out) {
+  throw Error('Only the dedicated external study directory is supported')
+}
 const rel = relative(realpathSync('.'), out)
 if (!isAbsolute(rel) && !rel.startsWith('..\\') && !rel.startsWith('../')) {
   throw Error('Choose a private directory outside this project')
