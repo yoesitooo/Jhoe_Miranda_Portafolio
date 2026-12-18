@@ -7,7 +7,12 @@ export async function portrait(scene,camera,signal){
   const count=new URLSearchParams(location.search).get('pieces')==='21'?21:14
   const res=await fetch('/study'+count+'.glb',{signal})
   if(!res.ok)throw Error('Study unavailable')
-  const model=(await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await res.arrayBuffer(),'')).scene
+  const [buffer]=await Promise.all([res.arrayBuffer(),MeshoptDecoder.ready])
+  signal.throwIfAborted()
+  const model=(await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(buffer,'')).scene
+  // Meshopt's decode promises can resolve together. Start batching in its
+  // own task so that a route change during decode can cancel the upload.
+  await new Promise(resolve=>setTimeout(resolve,0))
   signal.throwIfAborted()
   model.updateMatrixWorld()
   const meshes=model.children.filter(m=>m.isMesh)
@@ -16,6 +21,7 @@ export async function portrait(scene,camera,signal){
   scene.background=new T.Color(0x101010)
   const key=new T.DirectionalLight(0xfff4e8,3)
   key.castShadow=true
+  key.shadow.autoUpdate=false
   Object.assign(key.shadow.camera,{left:-1,right:1,top:1,bottom:-1,near:.1,far:9})
   key.shadow.camera.updateProjectionMatrix()
   key.shadow.mapSize.set(1024,1024)
@@ -46,11 +52,17 @@ export async function portrait(scene,camera,signal){
   })
   const pos=new V(),rot=new Q(),matrix=new T.Matrix4()
   const smooth=T.MathUtils.smootherstep
+  let previous=-1
   // A pure normalized playhead supports reverse playback and scroll input.
   function draw(time,t){
     const exit=smooth(t,.81,1), rise=smooth(t,.02,.46)
     const spread=1-rise+smooth(t,.63,.95)
-    for(const p of parts){
+    // A moving camera does not change the shadow map. Skip the per-piece
+    // matrix upload and the depth pass while the pose and key light hold.
+    const changed=t!==previous
+    previous=t
+    if(changed)key.shadow.needsUpdate=true
+    if(changed)for(const p of parts){
       const d=1-smooth(t,.04+p.delay,.34+p.delay)+smooth(t,.62+p.delay,.85+p.delay)
       if(!d){batch.setMatrixAt(p.id,p.home);continue}
       pos.copy(p.origin).addScaledVector(p.shift,d).lerp(p.gate,exit)

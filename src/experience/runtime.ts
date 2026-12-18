@@ -11,6 +11,9 @@ type Shot = Awaited<ReturnType<typeof import('./portrait').portrait>> & {
   camera: PerspectiveCamera;
 };
 const unit = (x: number) => Math.max(0, Math.min(1, x));
+// Keep loading work in separate tasks. Yielding, unlike a microtask, lets
+// the browser process a scroll or route change before the next step.
+const yieldTurn = () => new Promise<void>(resolve => setTimeout(resolve, 0));
 
 function release(shot: Shot) {
   const resources = new Set<BufferGeometry | Material | Texture | InstancedMesh | BatchedMesh>();
@@ -52,8 +55,15 @@ export async function start(canvas: HTMLCanvasElement, name: Study, signal: Abor
   const sequence = name === 'identity';
   // The dissolve copies the canvas to an RGBA8 texture, requiring matching
   // alpha channels on ANGLE even though each shot is completely opaque.
-  const gl = canvas.getContext('webgl2', { alpha: sequence, antialias: sequence, powerPreference: 'high-performance' });
-  if (!gl) { status('lost'); return; }
+  const context = canvas.getContext('webgl2', { alpha: sequence, antialias: sequence, powerPreference: 'high-performance' });
+  if (!context) { status('lost'); return; }
+  const gl = context;
+  await yieldTurn();
+  if (signal.aborted || gl.isContextLost()) {
+    if (signal.aborted) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    else status('lost');
+    return;
+  }
   const renderer = new WebGLRenderer({ canvas, context: gl, alpha: false });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.info.autoReset = false;
@@ -61,16 +71,18 @@ export async function start(canvas: HTMLCanvasElement, name: Study, signal: Abor
   const mix = sequence ? dissolve(renderer) : null;
   const shots: Partial<Record<Study, Shot>> = {};
   let frame = 0, last = 0, elapsed = 0, slow = 0, visible = false, ready = false;
-  let travel = 0, pending = false, idle = 0, warmAt = 0;
+  let travel = 0, pending = false, idle = 0;
   let warmShot: Study | undefined;
-  let ratio = Math.min(devicePixelRatio, innerWidth < 720 ? 1.4 : 1.15);
+  let stable = 0, quality = 1;
   let width = 0, height = 0;
   const resize = () => {
     width = host.clientWidth;
     height = host.clientHeight;
     if (!width || !height) return;
-    const dpr = Math.min(ratio, Math.sqrt(1850000 / (width * height)));
-    renderer.setSize(Math.round(width * dpr), Math.round(height * dpr), false);
+    const ceiling = Math.min(devicePixelRatio, innerWidth < 720 ? 1.4 : 1.15, Math.sqrt(1850000 / (width * height)));
+    const dpr = ceiling * quality;
+    const w = Math.round(width * dpr), h = Math.round(height * dpr);
+    if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false);
     canvas.dataset.ratio = dpr.toFixed(2);
   };
   const sizes = new ResizeObserver(resize);
@@ -93,6 +105,21 @@ export async function start(canvas: HTMLCanvasElement, name: Study, signal: Abor
   const first = await load(name, signal, sequence);
   if (signal.aborted) { release(first); return; }
   shots[name] = first;
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  let linking: WebGLProgram[] = [];
+  // compileAsync's internal polling can outlive a disposed WebGL renderer.
+  // Instead sample completion in our cancellable RAF, without a blocking
+  // link query, while the poster or the preceding camera is still visible.
+  function submit(shot: Shot) {
+    const before = renderer.info.programs?.length ?? 0;
+    renderer.shadowMap.enabled = shot.shadows;
+    renderer.compile(shot.scene, shot.camera);
+    if (shot === shots.infrastructure) mix?.compile();
+    if (parallel) linking = renderer.info.programs?.slice(before).map(p => p.program) ?? [];
+  }
+  await yieldTurn();
+  if (signal.aborted) return;
+  submit(first);
 
   function paint(shot: Shot, progress: number) {
     renderer.shadowMap.enabled = shot.shadows;
@@ -113,11 +140,8 @@ export async function start(canvas: HTMLCanvasElement, name: Study, signal: Abor
         const shot = await load(next, signal, true);
         if (signal.aborted) { release(shot); return; }
         shots[next] = shot;
-        // Submit shader compilation separately from first buffer upload.
-        renderer.shadowMap.enabled = false;
-        renderer.compile(shot.scene, shot.camera);
+        submit(shot);
         warmShot = next;
-        warmAt = elapsed + .09;
         pending = false;
       } catch { fail(); }
     };
@@ -128,7 +152,7 @@ export async function start(canvas: HTMLCanvasElement, name: Study, signal: Abor
   function draw() {
     if (!sequence) { paint(first, travel); return name; }
     const arch = shots.infrastructure, field = shots.intelligence;
-    if (!arch && elapsed > .08) prepare('infrastructure');
+    if (!arch && (elapsed > .08 || travel > .01)) prepare('infrastructure');
     if (arch && !field && !warmShot && (elapsed > .48 || travel > .05)) prepare('intelligence');
     const faceT = unit(travel / .40);
     const archT = unit((travel - .30) / .41);
@@ -167,14 +191,24 @@ export async function start(canvas: HTMLCanvasElement, name: Study, signal: Abor
     const dt = last ? now - last : 0;
     last = now;
     elapsed += Math.min(dt, 70) / 1000;
-    slow = dt > 22 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 12 && ratio > .65) {
-      ratio = Math.max(.65, ratio * .8);
-      resize();
-      slow = 0;
-    }
     try {
-      if (warmShot && elapsed >= warmAt) {
+      if (linking.length && parallel) {
+        linking = linking.filter(program => !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR));
+        if (linking.length && !ready) {
+          frame = requestAnimationFrame(tick);
+          return;
+        }
+      }
+      // Hysteresis: sustained misses lower resolution, isolated stalls do
+      // not. Recover gradually after four seconds at a stable cadence.
+      slow = dt > 22 ? slow + 1 : Math.max(0, slow - 1);
+      stable = dt > 0 && dt < 20 ? stable + dt : 0;
+      if ((slow > 12 && quality > .65) || (stable > 4000 && quality < 1)) {
+        quality = slow > 12 ? Math.max(.65, quality * .8) : Math.min(1, quality + .1);
+        resize();
+        stable = slow = 0;
+      }
+      if (warmShot && !linking.length) {
         // Issue the warm-up inside this RAF, before the real draw. No partial
         // framebuffer can reach the compositor, even if the tab was hidden.
         renderer.setScissor(0, 0, 1, 1);
@@ -189,8 +223,8 @@ export async function start(canvas: HTMLCanvasElement, name: Study, signal: Abor
       }
       let target = unit(Number(host.dataset.progress || 0));
       // Even a PageDown during a slow fetch cannot skip an unseen transition.
-      if (sequence && !shots.infrastructure) target = Math.min(.30, target);
-      if (sequence && !shots.intelligence) target = Math.min(.61, target);
+      if (sequence && (!shots.infrastructure || warmShot === 'infrastructure')) target = Math.min(.30, target);
+      if (sequence && (!shots.intelligence || warmShot === 'intelligence')) target = Math.min(.61, target);
       travel += (target - travel) * (1 - Math.exp(-Math.min(dt, 70) / 75));
       if (Math.abs(target - travel) < .0001) travel = target;
       renderer.info.reset();

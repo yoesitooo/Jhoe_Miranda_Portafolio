@@ -26,7 +26,8 @@
   inset: auto -5% 0;
   z-index: 2;
   padding: 11svh 5% 7svh;
-  background: linear-gradient(0deg, var(--bg) 8%, rgb(16 16 16 / .76) 41%, transparent 98%);
+  /* Precomputed ink ramps from tools/shading.mjs. */
+  background: url('./lower.png') center / 100% 100% no-repeat;
 }
 .chapter h2, .trajectory h2, .connection h2 {
   font-weight: 450;
@@ -38,7 +39,7 @@
 .chapter p { max-width: 42ch; font-size: clamp(16px,1.35vw,24px); line-height: 1.45; }
 .chapter-intel {
   text-align: right;
-  background: radial-gradient(ellipse 70% 94% at 92% 100%, var(--bg) 20%, rgb(16 16 16 / .9) 61%, transparent 100%);
+  background-image: url('./corner.png');
 }
 .chapter-intel p { margin-left: auto; }
 .journey :is(.folio-profile,nav,figcaption):has(:focus-visible) {
@@ -66,11 +67,24 @@
   letter-spacing: -.04em;
 }
 .trajectory time { font: .8rem var(--mono); }
-.trajectory em { font-family: Georgia,serif; color: var(--fg-2); }
+.trajectory em { display: block; margin-top: .3em; font: italic .88em Georgia,serif; color: var(--fg-2); }
+.trajectory nav a { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
+.connection .folio-links { margin-top: 1em; }
+.connection .folio-links a { overflow-wrap: anywhere; }
+.connection .folio-links span { font-size: .8em; }
 .trajectory nav { display: flex; gap: .9rem 2rem; flex-wrap: wrap; margin-top: 2.3rem; }
 .trajectory a:is(:hover,:focus-visible),.connection a:is(:hover,:focus-visible) { color: var(--sage); }
 .connection h2 { font-size: clamp(40px,11vw,185px); }
 .connection h2 span { color: var(--sage); font-size: .7em; }
+@media (min-width: 721px) and (max-width: 1024px) {
+  .journey .folio--experience h1 { font-size: 9.6vw; }
+  .journey .chapter-intel {
+    background-image: url('./lower-tablet.png');
+  }
+  .journey .study {
+    transform: translateY(calc(var(--journey-shift, 0px) * var(--expand))) translate3d(calc(-31% * var(--expand)),0,0) scale(calc(1 + .2 * var(--expand)));
+  }
+}
 @media (max-width:720px) {
   .journey .study {
     transform: translateY(calc(var(--journey-shift, 0px) * var(--expand))) translate3d(0,calc(3% * var(--expand)),0) scale(calc(1 + .1 * var(--expand)));
@@ -91,8 +105,7 @@
   inset: -2px;
   pointer-events: none;
   opacity: var(--expand);
-  background: linear-gradient(90deg, var(--bg) 2%, transparent 17%, transparent 84%, var(--bg) 98%),
-              linear-gradient(0deg, var(--bg) 2%, transparent 20%, transparent 84%, var(--bg) 98%);
+  background: url('./edges.png') center / 100% 100% no-repeat;
 }
 
 /* Keep the narrative readable even when the renderer or scroll controller is absent. */

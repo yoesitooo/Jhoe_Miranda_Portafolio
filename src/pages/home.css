@@ -190,6 +190,8 @@
 .folio-case h3 span:last-child { margin-left: auto; font-size: .72em; color: var(--detail); }
 .folio-case:first-child h3 { font-size: clamp(40px, 5vw, 92px); }
 .folio-case p { max-width: 50ch; color: var(--fg-2); margin-top: 1em; font-size: clamp(16px, 1.55vw, 26px); }
+.folio-case:not(:first-child) p { font-size: clamp(15px, 1.15vw, 18px); margin-top: .6em; }
+.folio-case p { line-height: 1.5; }
 .folio-case:is(:hover,:focus-visible) h3 { color: var(--detail); }
 
 @media (max-width: 940px) {

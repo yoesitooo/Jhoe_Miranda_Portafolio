@@ -1,5 +1,15 @@
 # Registro de progreso
 
+## Fase 07 · Candidato de revisión
+
+El propietario aprobó la fase 06 y autorizó el [Issue #6](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/6). Al inicio, feat/cinematic-portfolio coincidía con origin en b70ac13, sin cambios locales ni PR abiertas. La decisión de publicación facial sigue pendiente.
+
+- Integración revisó los resultados de las fases anteriores, el recorrido, los enlaces y la separación de builds. Dirección visual revisó los siete capítulos y Professional. Rendimiento intervino en Three.js, GSAP y la liberación de recursos. QA revisó seguridad, teclado y accesibilidad.
+- [Auditoría](phase-07/README.md), [mediciones](phase-07/metrics.md) y [procedimiento de producción y reversión](phase-07/release.md). Los archivos privados de revisión se mantienen fuera del proyecto.
+- La primera iteración conservaba una pausa de rasterización de hasta 180 ms entre presentaciones. Al precalcular las sombras editoriales se pasó de 28 pérdidas en cuatro primeras idas de la fase 06 a una en las cuatro finales. Media del compositor de 54,85 a 56,56 FPS en RTX 4060. Persisten tareas largas al abrir. No se certifican 60 FPS.
+- La repetición de 15 ciclos sin retener referencias de automatización mantuvo 778 nodos y 250 escuchas. Pasaron build, SEO, regresión, movimiento, escenas, accesibilidad y continuidad. Antigravity revisó cuatro de las 33 capturas públicas. La grabación privada de 37,30 s se decodificó completa sin intervalos negros detectados de 150 ms o más.
+- Pendientes de revisión humana, pantalla y móvil físicos, lectura audible, destinos externos, contraste sobre partículas y decisión explícita sobre la publicación facial. El candidato queda para revisión en borrador, sin fusión ni despliegue autorizado.
+
 ## Fase 06 · Integración narrativa
 
 El propietario aprobó la fase 05 y autorizó el [Issue #5](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/5) sobre 69f6109. Rama feat/cinematic-portfolio sin divergencia al iniciar. Sin PR abiertos. La máscara continúa bajo autorización exclusivamente local.

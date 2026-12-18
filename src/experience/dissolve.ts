@@ -54,6 +54,7 @@ export function dissolve(renderer: WebGLRenderer) {
     renderer.copyFramebufferToTexture(target.value);
   }
   return {
+    compile() { renderer.compile(scene, camera); },
     copy,
     composite(amount: number, threads: boolean) {
       uniforms.amount.value = amount;

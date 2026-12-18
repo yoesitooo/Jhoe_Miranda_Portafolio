@@ -101,6 +101,8 @@ async function measure(browser, width) {
         rAF:ms(1000*deltas.length/(last-start)),dt:stats(deltas.map(f=>f.dt)),
         compositor:ms(1e6*swaps.length/(hi-lo)),present:stats(present),n:swaps.length,
         dropped:dropped.length,partial:dropped.filter(e=>e.args.hasPartialUpdate).length,
+        dropMs:dropped.slice(0,16).map(e=>Math.round((e.ts-lo)/1000)),
+        worstMs:ms(Math.max(...present)),
         long:tasks.filter(([t])=>t>=start&&t<last).map(e=>[ms(e[0]-start),e[1]]),
         jsMB:ms(Math.max(...deltas.map(f=>f.heap))),
         calls:Math.max(...deltas.map(f=>f.calls)),

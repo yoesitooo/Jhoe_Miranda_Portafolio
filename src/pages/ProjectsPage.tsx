@@ -21,7 +21,7 @@ const FILTERS: { key: Filter; label: StringKey }[] = [
 ];
 
 export function ProjectsPage() {
-  const { t, content } = useI18n();
+  const { t, content, lang } = useI18n();
   const { projects } = content;
   const { projectId } = useParams();
   const navigate = useNavigate();
@@ -60,6 +60,9 @@ export function ProjectsPage() {
           </div>
         }
       />
+      <p className="catalog-status" role="status">
+        {visible.length} {lang === 'es' ? 'de' : 'of'} {projects.length} {lang === 'es' ? 'proyectos' : 'projects'}
+      </p>
       {visible.length ? (
         <div className="project-grid" key={filter}>
           {visible.map((p) => (

@@ -335,15 +335,41 @@ p {
   letter-spacing: 0.08em;
 }
 .tag-carousel.is-static {
+  list-style: none;
+  margin: 0;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   height: auto;
-  padding: 48px 32px;
+  padding: 48px clamp(8px, 3vw, 32px);
   display: flex;
 }
 .tag-carousel.is-static .tag-pill {
   position: static;
+  white-space: normal;
+  flex-wrap: wrap;
+  will-change: auto;
+}
+.tag-carousel.is-static::before,
+.tag-carousel.is-static::after {
+  display: none;
+}
+.tag-list-hidden {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tag-toggle {
+  min-height: 44px;
+  font: 0.85rem var(--mono);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  padding: 0;
+  margin-bottom: .75rem;
 }
 .chips {
   flex-wrap: wrap;
@@ -378,7 +404,7 @@ button.chip.is-on:hover {
   padding: 4px 9px;
   font-size: 11px;
 }
-.cred-card,
+.credential,
 .research-card,
 .post {
   animation: cardIn 0.4s var(--ease) backwards;
@@ -401,14 +427,24 @@ button.chip.is-on:hover {
   padding: 3px 8px;
   font-size: 10px;
 }
-.cred-card--open {
-  cursor: pointer;
+.cred-card {
+  padding: 0;
+  text-align: start;
 }
-.cred-card--open:focus-visible {
+.cred-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.credential:has(.cred-card:focus-visible) {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
 .cred-card__verify {
+  position: relative;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -503,7 +539,8 @@ button.chip.is-on:hover {
   gap: 20px;
   display: grid;
 }
-.cred-card {
+.credential {
+  position: relative;
   background: var(--bg-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -515,8 +552,7 @@ button.chip.is-on:hover {
   display: flex;
   overflow: hidden;
 }
-a.cred-card:hover,
-.cred-card:hover {
+.credential:hover {
   border-color: var(--line-2);
   background: var(--bg-3);
   transform: translateY(-4px);
@@ -945,7 +981,7 @@ a.profile-row:hover {
   margin-top: 8px;
   font-size: 14px;
 }
-.footer h4 {
+.footer h2 {
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;

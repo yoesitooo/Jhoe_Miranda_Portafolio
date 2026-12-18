@@ -1,11 +1,19 @@
 .catalog .section__head { display: grid; gap: 2rem; margin-bottom: 1rem; }
 .catalog .section__label, .work-number { color: var(--accent); }
+.catalog-status {
+  margin: .75rem 0;
+  color: var(--fg-2);
+  font: .78rem/1.5 var(--mono);
+  text-align: right;
+}
 [data-mode="professional"] .catalog .section__title {
   font-family: Georgia, serif;
   font-weight: 400;
 }
 .catalog .section__head .chips { gap: 0 clamp(12px, 2vw, 38px); }
 .catalog button.chip {
+  min-height: 44px;
+  min-width: 36px;
   font: 500 12px var(--mono);
   background: none;
   color: var(--fg-2);
@@ -45,6 +53,10 @@
 .work-text .chip { font-family: var(--mono); border: 0; }
 .work-external { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-2); }
 .work-external:hover { background: var(--fg); color: var(--bg); }
+.work-row:has(.project-card:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 [data-mode="experience"] .project-dialog[open] .project-dialog__cover img {
   animation: print-cover .45s var(--ease) both;
 }

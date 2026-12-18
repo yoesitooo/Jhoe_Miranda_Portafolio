@@ -1,21 +1,9 @@
-import type { KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { author } from '../content/data';
 import type { Project } from '../content/types';
 import { useI18n } from '../i18n/LangProvider';
 import { Dialog } from './Dialog';
 import { Icon } from './Icon';
 import { Chips } from './ui';
-
-/** Enter/Space on a role="button" card. */
-export function activateOnKey(open: () => void) {
-  return (e: KeyboardEvent<HTMLElement>) => {
-    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      open();
-    }
-  };
-}
 
 /** `/uploads/x.webp` → `/uploads/x-640.webp`, the card-sized version. */
 const thumbOf = (src: string) => src.replace(/\.webp$/, '-640.webp');
@@ -47,8 +35,8 @@ function CoverImage({ src }: { src: string }) {
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t } = useI18n();
-  const isRepo = project.type === 'repo';
-  const href = project.live_url || project.repo_url || (isRepo ? author.github_url : undefined);
+  const isRepo = !project.live_url && !!project.repo_url;
+  const href = project.live_url || project.repo_url;
 
   return (
     <article className="work-row">

@@ -30,8 +30,9 @@ async function run() {
         const motion = assets.some(a => /sequence|gsap/i.test(a));
         if (!process.env.BASELINE) assert.equal(motion, mode === 'experience');
         if (!process.env.BASELINE) {
-          assert.equal(assets.some(a=>/\/(runtime|identity)-/.test(a)), mode==='experience');
-          assert.ok(!assets.some(a=>/\/(infrastructure|intelligence)-/.test(a)));
+          assert.equal(assets.some(a=>/\/(runtime|portrait|three-core)-/.test(a)), mode==='experience');
+          // Experience now warms adjacent shots while the reader is on the first screen.
+          if (mode!=='experience') assert.ok(!assets.some(a=>/\/(infrastructure|intelligence)-/.test(a)));
         }
         const coldRequests = requests.length;
         const samples = await page.evaluate(() => new Promise(resolve => {

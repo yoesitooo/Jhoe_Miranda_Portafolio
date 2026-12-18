@@ -34,10 +34,20 @@ export function Stage({ name = 'identity' }: { name?: Study }) {
       setStatus(value);
       if (value === 'lost') controller.abort();
     };
-    void import('./runtime').then(({ start }) => {
-      if (!signal.aborted) return start(el, name, signal, update);
-    }).catch(() => update('lost'));
-    return () => controller.abort();
+    // Returning to a project below the fold should not pay for a WebGL
+    // context and three cameras. Start just before the stage is in view.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || signal.aborted) return;
+      observer.disconnect();
+      void import('./runtime').then(({ start }) => {
+        if (!signal.aborted) return start(el, name, signal, update);
+      }).catch(() => update('lost'));
+    }, { rootMargin: '200px 0px' });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, [live, name, attempt]);
 
   const active = status === 'ready' || status === 'paused';

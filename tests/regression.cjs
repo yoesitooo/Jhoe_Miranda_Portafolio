@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { projects } = require('../src/content/data.ts');
+const { visibleRepository } = require('../src/lib/availability.ts');
 
 const tmp = path.resolve(__dirname, '../node_modules/.regression-temp');
 fs.mkdirSync(tmp, { recursive: true });
@@ -135,6 +136,9 @@ async function direct({ page, go, mode, choose, dialog }) {
     await mode('professional');
     await dialog.waitFor();
     assert.equal(await dialog.getAttribute('aria-label'), project.title);
+    const destinations = await dialog.locator('a[target="_blank"]').evaluateAll(
+      links => links.map(link => link.getAttribute('href')));
+    assert.deepEqual(destinations, [project.live_url, visibleRepository(project.repo_url)].filter(Boolean), project.title);
   }
   await go('/proyectos/this-does-not-exist');
   await page.waitForURL(url => url.pathname === '/proyectos');

@@ -1,7 +1,7 @@
 ﻿// Smoke-test without storing personal screenshots or transferring geometry.
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
-const baseURL='http://127.0.0.1:5186'
+const baseURL='http://127.0.0.1:5187'
 async function run(){
   const browser=await chromium.launch({channel:'chrome'})
   try{

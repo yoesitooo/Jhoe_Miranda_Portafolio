@@ -77,7 +77,12 @@ function journey(root: HTMLElement) {
   // Static fallback, late fonts and translated controls can change the track
   // independently of a viewport resize. Recompute all downstream starts once.
   let frame = 0;
+  let railHeight = rail.offsetHeight, heroHeight = hero.offsetHeight;
   const sizes = new ResizeObserver(() => {
+    // The initial observer notification duplicates the trigger's own refresh.
+    if (railHeight === rail.offsetHeight && heroHeight === hero.offsetHeight) return;
+    railHeight = rail.offsetHeight;
+    heroHeight = hero.offsetHeight;
     if (!frame) frame = requestAnimationFrame(() => {
       frame = 0;
       ScrollTrigger.refresh();

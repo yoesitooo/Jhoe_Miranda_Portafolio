@@ -19,7 +19,7 @@ async function capture(){
       frames.push({time:f.metadata.timestamp,data:Buffer.from(f.data,'base64')})
     })
     await cdp.send('Page.startScreencast',{format:'jpeg',quality:90})
-    await p.goto('http://127.0.0.1:5186/?lang=es',{waitUntil:'domcontentloaded'})
+    await p.goto('http://127.0.0.1:5187/?lang=es',{waitUntil:'domcontentloaded'})
     await p.waitForSelector('canvas[data-shot=identity]')
     await p.waitForTimeout(1500)
     const shots=await p.evaluate(async()=>{
@@ -48,7 +48,7 @@ async function capture(){
     await p.waitForTimeout(750)
     await cdp.send('Page.stopScreencast')
   }finally{await browser.close()}
-  const ff=spawn(process.env.FFMPEG,['-loglevel','error','-y','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','pipe:0','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-preset','fast','-movflags','+faststart',resolve(vault,'Journey06.mp4')],{stdio:['pipe','ignore','inherit']})
+  const ff=spawn(process.env.FFMPEG,['-loglevel','error','-y','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','pipe:0','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-preset','fast','-movflags','+faststart',resolve(vault,'Journey07.mp4')],{stdio:['pipe','ignore','inherit']})
   const done=once(ff,'close')
   let i=0
   for(let t=frames[0].time;t<frames.at(-1).time;t+=1/30){

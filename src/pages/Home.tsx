@@ -3,6 +3,7 @@ import { useMode } from '../components/Mode';
 import { TagCarousel } from '../components/TagCarousel';
 import { useI18n } from '../i18n/LangProvider';
 import { SECTIONS } from '../lib/sections';
+import { jobDate } from './jobDate';
 import { useMotion } from '../motion/useMotion';
 import './home.css';
 import './journey.css';
@@ -36,7 +37,7 @@ function SelectedWork() {
       <div className="folio-spread">
         {selected.map((project, index) => (
           <Link className="folio-case" key={project.id} to={`/proyectos/${project.id}`} state={{ fromSelection: true }}
-            aria-label={t('viewSummary', { title: project.title })} aria-haspopup="dialog">
+            aria-label={t('viewSummary', { title: project.title })} aria-describedby={`summary-${project.id}`} aria-haspopup="dialog">
             {project.image && (
               <span className="folio-cover">
                 <img src={project.image} alt="" width="1280" height="720" loading="lazy" decoding="async"
@@ -49,7 +50,7 @@ function SelectedWork() {
               {project.title}
               <span aria-hidden="true">↗</span>
             </h3>
-            {index === 0 && <p>{project.description}</p>}
+            <p id={`summary-${project.id}`}>{project.description}</p>
           </Link>
         ))}
       </div>
@@ -111,7 +112,7 @@ function PortfolioHome() {
         {light ? <figure aria-hidden="true">
           <div><Study /></div>
           <figcaption className="folio-meta">
-            <span>Fig. 01　{es ? 'Estudio de retrato' : 'Portrait study'}</span>
+            <span>Fig. 01　{es ? 'Pórticos' : 'Portals'}</span>
             <span>@{author.username}</span>
           </figcaption>
         </figure> : <Stage />}
@@ -125,12 +126,12 @@ function PortfolioHome() {
         </nav>
         {!light && <>
           <div className="chapter chapter-arch">
-            <span className="folio-meta">02 / 06　Infrastructure</span>
+            <span className="folio-meta">02 / 06　{es ? 'Infraestructura' : 'Infrastructure'}</span>
             <h2>{es ? 'Estructura' : 'Structure'}</h2>
             <p>{es ? 'Relevo usa PostgreSQL como cola para entregar webhooks y reintentar los envíos fallidos.' : 'Relevo uses PostgreSQL as a queue to deliver webhooks and retry failed deliveries.'}</p>
           </div>
           <div className="chapter chapter-intel">
-            <span className="folio-meta">03 / 06　Intelligence</span>
+            <span className="folio-meta">03 / 06　{es ? 'Inteligencia' : 'Intelligence'}</span>
             <h2>{es ? 'Inferencia' : 'Inference'}</h2>
             <p>{es ? 'En SpecForge, varios agentes convierten una especificación en código y usan pruebas para corregirlo.' : 'In SpecForge, agents turn a specification into code and use tests to repair it.'}</p>
           </div>
@@ -151,18 +152,25 @@ function PortfolioHome() {
         <section className="trajectory">
           <span className="folio-meta">05 / 06</span>
           <h2>{es ? 'Trayectoria' : 'Trajectory'}</h2>
-          {content.experience.map(job => (
-            <Link key={job.role} to="/experiencia">
-              <time dateTime={job.start}>{job.start}</time>
-              <span>{job.role}{job.company && <em> · {job.company}</em>}</span>
+          {content.experience.map((job, i) => (
+            <Link key={job.role} to={`/experiencia#role-${i + 1}`}>
+              <time dateTime={job.start}>{jobDate(job.start, lang)}</time>
+              <span>{job.role}{job.company && <em>{job.company}</em>}</span>
               <span aria-hidden="true">↗</span>
             </Link>
           ))}
-          <nav>{SECTIONS.slice(2,5).map(s => <Link key={s.path} to={s.path}>{section(s).label} ↗</Link>)}</nav>
+          <nav aria-label={es ? 'Trayectoria' : 'Trajectory'}>{SECTIONS.slice(2,5).map(s => <Link key={s.path} to={s.path}>{section(s).label} <span aria-hidden="true">↗</span></Link>)}</nav>
         </section>
         <section className="connection">
           <span className="folio-meta">06 / 06　{es ? 'Contacto' : 'Connection'}</span>
           <h2><Link to="/contacto">{section(SECTIONS[5]).title} <span aria-hidden="true">↗</span></Link></h2>
+          <div className="folio-links">
+            {author.socials.filter(s => s.type === 'mail' || s.type === 'linkedin').map(s => (
+              <a key={s.type} href={s.url} target={s.type === 'mail' ? undefined : '_blank'} rel="noopener noreferrer">
+                {s.type === 'mail' ? s.label : 'LinkedIn'} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
         </section>
       </>}
     </div>

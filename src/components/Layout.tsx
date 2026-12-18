@@ -15,8 +15,11 @@ function Shell() {
   // Only the first segment counts as "the page": opening /proyectos/<id> must not
   // remount the projects grid or scroll to the top.
   const page = pathname.split('/')[1] ?? '';
+  const previousPage = useRef(page);
 
   useLayoutEffect(() => {
+    const changed = previousPage.current !== page;
+    previousPage.current = page;
     const previous = selection.current;
     if (previous && previous.key === key) {
       const link = Array.from(document.querySelectorAll<HTMLAnchorElement>('.folio-case'))
@@ -26,6 +29,10 @@ function Shell() {
       return;
     }
     window.scrollTo(0, 0);
+    // Announce the destination after SPA navigation, never on first load or over a dialog.
+    if (changed && !document.querySelector('dialog[open]')) {
+      document.getElementById('content')?.focus({ preventScroll: true });
+    }
   }, [page, page === '' ? key : null]);
 
   return (

@@ -17,7 +17,7 @@ function faces(mesh){
  return list.sort()
 }
 for(const file of ['study14.glb','study21.glb']){
- const a=await read(file),b=await read('journey/'+file)
+ const a=await read(file),b=await read((process.argv.includes('--candidate')?'candidate/':'journey/')+file)
  assert.equal(a.children.length,b.children.length)
  for(const [i,m] of a.children.entries()){
  const n=b.children[i]
