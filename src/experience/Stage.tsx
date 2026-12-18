@@ -42,7 +42,7 @@ export function Stage({ name = 'identity' }: { name?: Study }) {
 
   const active = status === 'ready' || status === 'paused';
   return (
-    <figure className="study" data-scene={name} data-status={status}>
+    <figure className="study" data-scene={name} data-status={status} data-static={!live || status === 'lost' ? '' : undefined}>
       <div className="stage-surface" data-progress={name === 'identity' ? undefined : travel}>
         <img src={`/studies/${name}.jpg`} alt="" fetchPriority="high" />
         {live && <canvas key={attempt} ref={canvas} data-form={form} aria-hidden="true" />}

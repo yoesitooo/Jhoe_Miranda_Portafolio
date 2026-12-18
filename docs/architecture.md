@@ -1,5 +1,15 @@
 # Auditoría de arquitectura · d8b551e
 
+## Fase 06 · Recorrido continuo
+
+El inicio conserva React Router y el contenido localizado. En Experience, [Home](../src/pages/Home.tsx) reserva altura para la secuencia desde el primer render. CSS sticky mantiene la composición durante el desplazamiento nativo. ScrollTrigger mide la distancia desde el momento en que la portada completa cabe en pantalla hasta que sale la guía. No hay captura de rueda, temporizador de navegación ni salto forzado. Los textos y proyectos son HTML.
+
+El progreso normalizado pasa por el atributo `data-progress` de la superficie. El motor amortigua la distancia según el tiempo entre cuadros y admite invertir el recorrido en cualquier punto. El primer plano ocupa 0–40 %, Infrastructure 30–71 % e Intelligence 61–100 %. En las dos superposiciones, [dissolve](../src/experience/dissolve.ts) copia el color del plano saliente a una textura de GPU y compone el entrante con una máscara espacial. Se conserva un único contexto. Al retroceder se reutilizan las geometrías preparadas. Se liberan al desmontar.
+
+La compilación pública usa [portrait.ts](../src/experience/portrait.ts). Para la revisión local, [journey.mjs](../tools/fragmented/journey.mjs) sustituye el adaptador al compilar y escribe en un directorio hermano fuera del repositorio. El navegador solicita una sola variante, con posiciones normalizadas a 16 bits, normales a 8 bits e índices reordenados mediante Meshopt. El verificador compara las poses y todos los triángulos orientados con los originales cuantizados. La política del visor permite decodificación WASM local. El servidor escucha solo en loopback y rechaza solicitudes de otros sitios. No compartir el puerto ni distribuir la carpeta.
+
+La alternativa estática deja los encabezados y las descripciones en el flujo del documento. Professional no monta el lienzo de portada. Para volver al comportamiento anterior, el punto de comparación es 69f6109 y las herramientas de la fase 05 siguen disponibles por separado.
+
 ## Decisión de fase 05 · Three.js directo
 
 Las consultas a npm confirmaron versiones de React Three Fiber 9 compatibles con React 19 y versiones de Drei 10 compatibles con Fiber 9. Se eligió Three.js 0.180.0 y tipos de la misma versión. Los tres estudios tienen un solo lienzo visible, shaders propios y uno o dos envíos de dibujo por cuadro en su estado inicial. No se requiere reconciliación de un árbol de objetos 3D ni controles externos. Si la composición futura requiere nodos declarativos compartidos, se puede reevaluar Fiber detrás del mismo componente.

@@ -1,4 +1,4 @@
-const assert = require('node:assert/strict');
+﻿const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173';
 
@@ -24,29 +24,29 @@ async function run() {
     const triggers = n => page.locator('[data-triggers="'+n+'"]').waitFor();
     const choose = m => page.locator('input[value="'+m+'"]').check();
     await page.goto('/?lang=es',{waitUntil:'domcontentloaded'});
-    await triggers(7);
+    await triggers(9);
     await page.waitForFunction(()=>+getComputedStyle(document.querySelector('.folio-init')).opacity > .1);
     await page.waitForFunction(()=>+getComputedStyle(document.querySelector('.folio-init')).opacity === 0);
     await page.reload({waitUntil:'domcontentloaded'});
-    await triggers(7);
+    await triggers(9);
     assert.equal(await page.locator('.folio-init').evaluate(el=>el.style.opacity),'');
     await page.locator('.folio-case').first().press('Enter');
     await page.locator('dialog[open]').waitFor();
     await page.keyboard.press('Escape');
     await page.locator('.folio-case:focus').waitFor();
-    await triggers(7);
+    await triggers(9);
     let before;
     for (let cycle=0;cycle<5;cycle++) {
       await choose('professional');
       await page.locator('[data-triggers]').waitFor({state:'detached'});
       await choose('experience');
-      await triggers(7);
+      await triggers(9);
       await page.locator('.folio-links a').first().click();
       await triggers(13);
       await page.locator('button.chip').nth(3).click();
       await triggers(2);
       await page.locator('.mast-brand').click();
-      await triggers(7);
+      await triggers(9);
       await page.waitForTimeout(350);
       const current = await listeners();
       console.log('cycle', cycle+1, 'global listeners',current.length);

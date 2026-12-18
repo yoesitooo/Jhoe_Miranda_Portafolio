@@ -39,6 +39,7 @@ export function useMotion(chapter: 'identity' | 'catalog', filter = '') {
     }
     let cancelled = false;
     let layer: SpatialLayer | undefined;
+    const journey = root.querySelector<HTMLElement>('.journey');
     const sync = () => layer?.pause(document.hidden || isModalOpen());
     void import('./sequence').then(({ mount }) => {
       if (cancelled) return;
@@ -50,13 +51,16 @@ export function useMotion(chapter: 'identity' | 'catalog', filter = '') {
       window.addEventListener(MODAL_EVENT, sync);
       sync();
     }).catch(() => {
-      if (!cancelled) console.warn('Motion unavailable. Keeping the static layout.');
+      if (cancelled) return;
+      journey?.setAttribute('data-disabled', '');
+      console.warn('Motion unavailable. Keeping the static layout.');
     });
     return () => {
       cancelled = true;
       document.removeEventListener('visibilitychange', sync);
       window.removeEventListener(MODAL_EVENT, sync);
       layer?.dispose();
+      journey?.removeAttribute('data-disabled');
       delete root.dataset.triggers;
     };
   }, [chapter, filter, lang, mode, reduced]);

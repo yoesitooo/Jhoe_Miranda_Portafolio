@@ -1,5 +1,18 @@
 # Registro de progreso
 
+## Fase 06 · Integración narrativa
+
+El propietario aprobó la fase 05 y autorizó el [Issue #5](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/5) sobre 69f6109. Rama feat/cinematic-portfolio sin divergencia al iniciar. Sin PR abiertos. La máscara continúa bajo autorización exclusivamente local.
+
+- Integración conectó el inicio, las explicaciones de Relevo y SpecForge, los proyectos, la trayectoria y el contacto. El agente de movimiento implementó una única guía de desplazamiento reversible con GSAP y ScrollTrigger. El agente 3D coordinó cámaras, mezclas, resolución y liberación de recursos. QA midió en Chrome sobre la RTX 4060, con trazas del compositor, separando la grabación de las mediciones.
+- Los GLB de 14 y 21 piezas pasaron de 1 687 092 y 1 777 764 bytes a 401 032 y 428 696 bytes. Se verificaron poses y triángulos orientados después de cuantizar. Solo se solicita la variante elegida. La copia privada permite WebAssembly para el decodificador y usa un póster de 16 kB. La máscara original coincide con su respaldo.
+- Antigravity revisó cuatro capturas de la versión pública en dos tamaños. Se corrigieron el corte del degradado inferior, el contraste de la estela contra el título y la separación en móvil. Integración revisó las capturas de seguimiento. Las referencias personales no se compartieron con Antigravity.
+- [Informe de rendimiento, controles y límites](phase-06/metrics.md). La primera pasada detectó una tarea de 75 ms. Se separó la compilación de shaders de la carga de búferes. En la última prueba no hubo tareas largas durante los tres tramos medidos. Persisten pérdidas en el primer avance de escritorio y trabajo inicial antes de empezar a desplazar. No se certifican 60 fps físicos.
+- Pasaron la compilación TypeScript/Vite, 20 páginas SEO, regresiones ES/EN, GSAP, contextos WebGL, ancho de pantalla, alternativas estáticas y limpieza. La prueba de continuidad cubrió 1440 × 900, 768 × 1024, 390 × 844, 320 × 600 y 568 × 320. En horizontal se desplazó primero hasta el lienzo para activar la observación de visibilidad. Cinco ciclos de montaje mantuvieron 39 listeners globales. Vite conserva los avisos de extensión en la configuración y de tamaño del módulo 3D diferido.
+- Grabación privada de ida y regreso en Chrome. FFmpeg decodificó 1125 fotogramas H.264, 1440 × 900 a 30 fps, 37,5 s, sin intervalos negros de 150 ms en el control automático. No representa la cadencia del monitor. El vídeo y los modelos permanecen fuera de Git.
+
+La fase 06 queda entregada para revisión. Sin fusión, despliegue ni inicio de fase 07.
+
 ## Cierre técnico de fase 05 · Fragmented Identity
 
 El propietario aprobó Máscara 01 y autorizó su uso en una revisión local de Experience. La publicación del modelo sigue pendiente de permiso expreso. [Issue #4](https://github.com/yoesitooo/Jhoe_Miranda_Portafolio/issues/4). Base a42b7c3.

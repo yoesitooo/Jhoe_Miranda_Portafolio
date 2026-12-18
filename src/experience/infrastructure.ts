@@ -151,7 +151,7 @@ const fragmentShader = `
 type RGB = [number, number, number];
 type Part = { matrix: THREE.Matrix4; color: RGB; style: number; id: number };
 
-export function create(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+export function create(scene: THREE.Scene, camera: THREE.PerspectiveCamera, sequence = false) {
   const material = new THREE.ShaderMaterial({
     uniforms: { stone: { value: aggregate() }, stencil: { value: wayfinding() } },
     vertexShader, fragmentShader,
@@ -229,12 +229,14 @@ export function create(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
   camera.near = .08;
   camera.far = 110;
   return (time: number, progress: number, aspect: number) => {
-    const travel = .5 - .5 * Math.cos(time * .125);
+    const travel = sequence ? THREE.MathUtils.smootherstep(progress, .03, .95) : .5 - .5 * Math.cos(time * .125);
     const narrow = THREE.MathUtils.clamp((1.35-aspect)*1.2,0,1);
-    const z = 2.15 - travel*17 - progress*15;
-    const x = (-1.68 + travel*2.3) * (1-narrow*.54);
+    // The portals continue the separation of the stone. Keep the camera on
+    // the opening axis at both ends and move laterally only inside the aisle.
+    const z = sequence ? 2.15 - progress*20 - travel*4 : 2.15 - travel*17 - progress*15;
+    const x = (sequence ? -1.17*Math.sin(Math.PI*progress*1.4) : -1.68 + travel*2.3) * (1-narrow*.54);
     camera.position.set(x,1.42 + travel*.42 + progress*.52,z);
-    camera.fov = 56 + narrow*19 - travel*4;
+    camera.fov = 56 + narrow*19 - travel*(sequence ? 10 : 4);
     camera.aspect = aspect;
     camera.lookAt(.52,2.56 + .8*narrow,z-10.4);
     camera.updateProjectionMatrix();

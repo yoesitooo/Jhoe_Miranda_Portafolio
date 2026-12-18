@@ -7,6 +7,7 @@ const vertexShader = /* glsl */ `
   uniform float clock;
   uniform float advance;
   uniform float density;
+  uniform float exposure;
   varying vec4 tint;
 
   vec3 cubic(vec3 a, vec3 b, vec3 c, vec3 d, float s) {
@@ -66,6 +67,7 @@ const vertexShader = /* glsl */ `
     #else
       tint = vec4(dye,light*(.038 + .125*pow(seed,3.)) * smoothstep(.0,.21,span));
     #endif
+    tint.a *= exposure;
   }
 `;
 
@@ -81,11 +83,11 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-export function create(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
-  scene.background = new THREE.Color(0x0d0e0d);
+export function create(scene: THREE.Scene, camera: THREE.PerspectiveCamera, sequence = false) {
+  scene.background = new THREE.Color(sequence ? 0x101010 : 0x0d0e0d);
   const weave = new THREE.Group();
   scene.add(weave);
-  const uniforms = { clock: {value: 0}, advance: {value: 0}, density: {value: 0} };
+  const uniforms = { clock: {value: 0}, advance: {value: 0}, density: {value: 0}, exposure: {value: 1} };
   const material = (grains: boolean) => new THREE.ShaderMaterial({
     uniforms, vertexShader, fragmentShader,
     defines: grains ? { GRAINS: 1 } : {},
@@ -129,9 +131,12 @@ export function create(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
   weave.add(new THREE.Points(geometry(particles),material(true)));
 
   return (time: number, progress: number, aspect: number) => {
-    const vertical = aspect < .84;
-    const distance = 8 - .48*progress;
-    const height = vertical ? Math.max(6.84, 3.38/aspect) : Math.max(3.84, 6.48/aspect);
+    const vertical = sequence ? 1-THREE.MathUtils.smootherstep(aspect, .7, 1.05) : Number(aspect < .84);
+    // In the sequence the corridor converges into the central node. Reveal
+    // the two incoming and outgoing branches as the camera cranes back.
+    const reveal = THREE.MathUtils.smootherstep(progress, 0, .65);
+    const distance = sequence ? 4.1 + 4*reveal - .34*progress : 8 - .48*progress;
+    const height = THREE.MathUtils.lerp(Math.max(3.84, 6.48/aspect), Math.max(6.84, 3.38/aspect), vertical);
     const fov = THREE.MathUtils.radToDeg(2*Math.atan(height/16));
     if (camera.fov !== fov || camera.aspect !== aspect) {
       camera.aspect = aspect;
@@ -141,7 +146,10 @@ export function create(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
     uniforms.clock.value = time;
     uniforms.advance.value = progress;
     uniforms.density.value = distance;
-    weave.rotation.z = (vertical ? -Math.PI/2 : 0) + .07*Math.sin(time*.11) - .05;
+    // Additive strands overlap more densely in a small drawing buffer.
+    uniforms.exposure.value = sequence ? .54 + .46 * THREE.MathUtils.smoothstep(innerWidth, 420, 980) : 1;
+    weave.rotation.z = -vertical*Math.PI/2 + .07*Math.sin(time*.11) - .05
+      + (sequence ? .32*(1-reveal) : 0);
     camera.position.set(.68*Math.sin(.127*time) + (progress-.5)*1.26, .48*Math.cos(.18*time), distance);
     camera.lookAt(0,0,0);
   };

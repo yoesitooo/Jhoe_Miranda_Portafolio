@@ -5,6 +5,7 @@ import { useI18n } from '../i18n/LangProvider';
 import { SECTIONS } from '../lib/sections';
 import { useMotion } from '../motion/useMotion';
 import './home.css';
+import './journey.css';
 import { Stage, Screening, localStudy } from '../experience/Stage';
 
 function Study() {
@@ -73,6 +74,7 @@ function PortfolioHome() {
   return (
     <div ref={root} className="container">
       <title>{`${author.name} — ${author.bio}`}</title>
+      <div className={light ? undefined : 'journey'}>
       <section className={`folio folio--${mode}`}>
         {!light && (
           <div className="folio-grid" aria-hidden="true">
@@ -121,7 +123,20 @@ function PortfolioHome() {
             </Link>
           ))}
         </nav>
+        {!light && <>
+          <div className="chapter chapter-arch">
+            <span className="folio-meta">02 / 06　Infrastructure</span>
+            <h2>{es ? 'Estructura' : 'Structure'}</h2>
+            <p>{es ? 'Relevo usa PostgreSQL como cola para entregar webhooks y reintentar los envíos fallidos.' : 'Relevo uses PostgreSQL as a queue to deliver webhooks and retry failed deliveries.'}</p>
+          </div>
+          <div className="chapter chapter-intel">
+            <span className="folio-meta">03 / 06　Intelligence</span>
+            <h2>{es ? 'Inferencia' : 'Inference'}</h2>
+            <p>{es ? 'En SpecForge, varios agentes convierten una especificación en código y usan pruebas para corregirlo.' : 'In SpecForge, agents turn a specification into code and use tests to repair it.'}</p>
+          </div>
+        </>}
       </section>
+      </div>
 
       <section className="folio-note">
         <h2>{t('aboutTitleA')}<em>{t('aboutTitleB')}</em></h2>
@@ -132,6 +147,24 @@ function PortfolioHome() {
         <h2 className="folio-meta">{t('stackTitle')}</h2>
         <TagCarousel items={stack} />
       </section>
+      {!light && <>
+        <section className="trajectory">
+          <span className="folio-meta">05 / 06</span>
+          <h2>{es ? 'Trayectoria' : 'Trajectory'}</h2>
+          {content.experience.map(job => (
+            <Link key={job.role} to="/experiencia">
+              <time dateTime={job.start}>{job.start}</time>
+              <span>{job.role}{job.company && <em> · {job.company}</em>}</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          ))}
+          <nav>{SECTIONS.slice(2,5).map(s => <Link key={s.path} to={s.path}>{section(s).label} ↗</Link>)}</nav>
+        </section>
+        <section className="connection">
+          <span className="folio-meta">06 / 06　{es ? 'Contacto' : 'Connection'}</span>
+          <h2><Link to="/contacto">{section(SECTIONS[5]).title} <span aria-hidden="true">↗</span></Link></h2>
+        </section>
+      </>}
     </div>
   );
 }

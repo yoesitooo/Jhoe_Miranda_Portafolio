@@ -1,5 +1,11 @@
 # SYSTEMS / IN MOTION
 
+## Fase 06 · Continuidad
+
+El nombre aparece sobre la retícula mientras los fragmentos quedan suspendidos. El movimiento del lector ensambla la escultura y desplaza la luz hacia el relieve facial. Al separarse los extremos, la abertura central descubre la perspectiva de la nave. Las vigas y las sombras acompañan la trayectoria de cámara. El punto de fuga se disuelve en un nodo del grafo y la cámara retrocede para mostrar sus conexiones.
+
+La cola de webhooks de Relevo y las pruebas de SpecForge vinculan los dos planos con proyectos reales. La salida de Intelligence devuelve el movimiento al documento. La presentación personal da paso a la selección de trabajos, las tecnologías, la trayectoria profesional y el enlace de contacto. La variante pública conserva la escultura abstracta identificada como provisional.
+
 ## Fase 05 · Máscara aprobada
 
 La revisión privada de Identity parte de Máscara 01, limitada a la superficie facial de la frente al mentón. Se excluyen cabello, orejas, cuello y cráneo posterior. El relieve central conserva continuidad y las juntas se concentran en la periferia. La luz lateral recorre la piedra durante el ensamblaje. Tras la presentación frontal, los fragmentos giran en profundidad y dejan libre un eje de paso. La autorización cubre la revisión local. El sitio público mantiene su estudio provisional.

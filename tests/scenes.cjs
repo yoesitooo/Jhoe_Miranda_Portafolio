@@ -1,9 +1,10 @@
-const fs = require('node:fs');
+﻿const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const posters = process.argv.includes('--posters');
-const out = posters ? 'public/studies' : 'docs/phase-05';
+const out = posters ? 'public/studies' : 'node_modules/.public-studies';
+assert.equal(new URL(baseURL).port,'4173','Only run against the public preview');
 const scenes = ['identity','infrastructure','intelligence'];
 const ready = '.study[data-status=ready] canvas';
 
@@ -110,7 +111,7 @@ async function run() {
         await page.goto('/?lang=en');
         await page.locator('.folio-links a[download]').waitFor();
         if (mode==='no-webgl') await page.locator('[data-status=lost]').waitFor();
-        else assert.ok(!requests.some(url=>/assets\/(runtime|identity|sequence)-/.test(url)));
+        else assert.ok(!requests.some(url=>/assets\/(runtime|identity|portrait|sequence)-/.test(url)));
         if (mode!=='professional') {
           await page.locator('.study img').evaluate(el=>el.decode());
           assert.equal(await page.locator('canvas:visible').count() && await page.locator('canvas').evaluate(el=>Number(getComputedStyle(el).opacity)),0);
