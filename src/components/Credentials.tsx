@@ -2,27 +2,23 @@ import { useState, type CSSProperties } from 'react';
 import type { Credential } from '../content/types';
 import { useI18n } from '../i18n/LangProvider';
 import { Dialog, DocDialog } from './Dialog';
-import { activateOnKey } from './Projects';
 import { Empty } from './ui';
 
 function CredCard({ item, index, onOpen }: { item: Credential; index: number; onOpen: () => void }) {
   const { t } = useI18n();
   const meta = [item.institution, item.date, item.hours].filter(Boolean).join(' · ');
   return (
-    <article
-      className="cred-card cred-card--open"
-      style={{ '--i': index % 6 } as CSSProperties}
-      role="button"
-      tabIndex={0}
-      aria-label={t('viewDetails', { title: item.title })}
-      onClick={onOpen}
-      onKeyDown={activateOnKey(onOpen)}
-    >
+    <article className="credential" style={{ '--i': index % 6 } as CSSProperties}>
       <div className="cred-card__img">
         {item.image ? <img src={item.image} alt="" loading="lazy" /> : <span>{item.institution}</span>}
       </div>
       <div className="cred-card__body">
-        <h2 className="cred-card__name">{item.title}</h2>
+        <h2 className="cred-card__name">
+          <button type="button" className="cred-card" aria-haspopup="dialog"
+            aria-label={t('viewDetails', { title: item.title })} onClick={onOpen}>
+            {item.title}
+          </button>
+        </h2>
         <p className="cred-card__meta">{meta}</p>
         {item.credential_id && <p className="cred-card__meta">ID: {item.credential_id}</p>}
         {item.credential_url && (
@@ -31,7 +27,7 @@ function CredCard({ item, index, onOpen }: { item: Credential; index: number; on
             href={item.credential_url}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
+            aria-label={`${t('verify')}: ${item.title}`}
           >
             {t('verify')} <span aria-hidden="true">↗</span>
           </a>

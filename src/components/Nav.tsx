@@ -1,98 +1,87 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { author } from '../content/data';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { useI18n } from '../i18n/LangProvider';
-import type { Lang } from '../i18n/strings';
-import { useScrolled } from '../lib/hooks';
 import { SECTIONS } from '../lib/sections';
+import { Dialog } from './Dialog';
+import { useMode } from './Mode';
+import './nav.css';
 
-const LANGS: Lang[] = ['en', 'es'];
-const linkClass = ({ isActive }: { isActive: boolean }) => `nav__link${isActive ? ' is-active' : ''}`;
+const labels = {
+  en: { skip: 'Skip to content', mode: 'Navigation mode', experience: 'Experience', professional: 'Professional', index: 'Index' },
+  es: { skip: 'Saltar al contenido', mode: 'Modo de navegación', experience: 'Experiencia', professional: 'Profesional', index: 'Índice' },
+};
 
-/** Floating glass nav with a liquid pill that slides to the hovered/active link. */
 export function Nav() {
-  const { t, lang, setLang, section } = useI18n();
-  const { pathname } = useLocation();
-  const condensed = useScrolled(40);
-  const linksRef = useRef<HTMLElement>(null);
-  const pillRef = useRef<HTMLSpanElement>(null);
-
-  const movePill = useCallback((target: Element | null) => {
-    const links = linksRef.current;
-    const pill = pillRef.current;
-    if (!links || !pill) return;
-    const rect = target?.getBoundingClientRect();
-    if (!rect || !rect.width) {
-      pill.classList.remove('is-ready');
-      return;
-    }
-    const base = links.getBoundingClientRect();
-    pill.style.transform = `translate3d(${rect.left - base.left}px, ${rect.top - base.top}px, 0)`;
-    pill.style.width = `${rect.width}px`;
-    pill.style.height = `${rect.height}px`;
-    pill.classList.add('is-ready');
-  }, []);
-
-  const resetPill = useCallback(() => {
-    movePill(linksRef.current?.querySelector('.is-active') ?? null);
-  }, [movePill]);
-
-  useLayoutEffect(resetPill, [pathname, lang, resetPill]);
-
+  const { t, lang, setLang, section, content: { author } } = useI18n();
+  const { mode, setMode } = useMode();
+  const copy = labels[lang];
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  // Links close synchronously. A delayed route effect can close a newly opened index.
   useEffect(() => {
-    const links = linksRef.current;
-    if (!links) return;
-    const observer = new ResizeObserver(() => {
-      if (!links.matches(':hover')) resetPill();
-    });
-    observer.observe(links);
-    return () => observer.disconnect();
-  }, [resetPill]);
+    const close = () => setOpen(false);
+    window.addEventListener('popstate', close);
+    return () => window.removeEventListener('popstate', close);
+  }, []);
+  const links = [{ path: '/', label: t('home') }, ...SECTIONS.map(s => ({ path: s.path, label: section(s).label }))];
 
   return (
-    <header className={`nav${condensed ? ' is-condensed' : ''}`}>
-      <Link className="nav__brand" to="/" aria-label={t('homeAria', { name: author.name })}>
-        <img src={author.avatar} alt="" width={36} height={36} />
-        <span>{author.name}</span>
+    <header className="container mast">
+      <a className="mast-skip" href="#content">{copy.skip}</a>
+      <Link className="mast-brand" to="/" aria-label={`Systems / In Motion · ${t('homeAria', { name: author.name })}`}>
+        <svg width="34" height="22" viewBox="0 0 36 22" fill="currentColor" aria-hidden="true">
+          <path d="M0 0h6v22H0zM11 0h6v22h-6zM22 22l8-22h6l-8 22z" />
+        </svg>
+        SYSTEMS / IN MOTION
       </Link>
-
-      <nav className="nav__links" ref={linksRef} aria-label={t('navMain')} onMouseLeave={resetPill} onBlur={resetPill}>
-        <span className="nav__pill" ref={pillRef} aria-hidden="true" />
-        <NavLink
-          to="/"
-          end
-          className={linkClass}
-          onMouseEnter={(e) => movePill(e.currentTarget)}
-          onFocus={(e) => movePill(e.currentTarget)}
-        >
-          {t('home')}
-        </NavLink>
-        {SECTIONS.map((s) => (
-          <NavLink
-            key={s.path}
-            to={s.path}
-            className={linkClass}
-            onMouseEnter={(e) => movePill(e.currentTarget)}
-            onFocus={(e) => movePill(e.currentTarget)}
-          >
-            {section(s).label}
-          </NavLink>
+      <fieldset className="mast-modes">
+        <legend className="mast-hidden">{copy.mode}</legend>
+        {(['experience', 'professional'] as const).map(value => (
+          <label key={value}>
+            <input type="radio" name="portfolio.mode" value={value} checked={mode === value} onChange={() => setMode(value)} />
+            <span>{copy[value]}</span>
+          </label>
         ))}
-      </nav>
-
-      <div className="lang-switch" role="group" aria-label={t('language')}>
-        {LANGS.map((l) => (
-          <button
-            key={l}
-            type="button"
-            className={`lang-switch__btn${l === lang ? ' is-on' : ''}`}
-            aria-pressed={l === lang}
-            onClick={() => setLang(l)}
-          >
-            {l.toUpperCase()}
-          </button>
-        ))}
+      </fieldset>
+      <div className="mast-tools">
+        <div className="mast-lang" role="group" aria-label={t('language')}>
+          {(['en', 'es'] as const).map(code => (
+            <button key={code} type="button" lang={code} aria-label={code === 'en' ? 'English' : 'Español'}
+              aria-pressed={code === lang} onClick={() => setLang(code)}>
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        {author.cv_url && (
+          <a href={author.cv_url} download aria-label={`${t('download')} CV (${lang.toUpperCase()})`}>
+            CV
+            <svg width="15" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+              <path d="M8 1v10m-4-4 4 4 4-4M2 11v4h12v-4" />
+            </svg>
+          </a>
+        )}
+        <button type="button" ref={toggle} className="mast-toggle" aria-label={copy.index}
+          aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
+          {copy.index}
+          <svg width="23" height="12" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M0 2h23M0 10h23" />
+          </svg>
+        </button>
       </div>
+      {open && (
+        <Dialog title={copy.index} className="doc-dialog mast-index" onClose={() => {
+          setOpen(false);
+          requestAnimationFrame(() => toggle.current?.focus());
+        }}>
+          <nav aria-label={t('navMain')}>
+            {links.map(({ path, label }, i) => (
+              <NavLink to={path} key={path} onClick={() => setOpen(false)}>
+                <small aria-hidden="true">0{i}</small>{label}<span aria-hidden="true">↗</span>
+              </NavLink>
+            ))}
+          </nav>
+        </Dialog>
+      )}
     </header>
   );
 }

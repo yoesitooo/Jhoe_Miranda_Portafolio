@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">B · Jhoe Miranda — Professional</title>
+  <desc id="desc">Static editorial home page. A one-line masthead sits above a geometric placeholder for an authorized photograph, a short biography and a six-link professional index.</desc>
+  <defs>
+    <clipPath id="photo"><rect x="72" y="336" width="390" height="488"/></clipPath>
+    <g id="fin" stroke="#101010" stroke-width="1.5">
+      <path d="M0 0L95 70V630L0 560Z" fill="#262626"/>
+      <path d="M95 70L109 65V625L95 630Z" fill="#777873"/>
+      <path d="M0 0L14 -5L109 65L95 70Z" fill="#F2F1EC"/>
+    </g>
+  </defs>
+  <rect width="1440" height="900" fill="#F2F1EC"/>
+  <g fill="#101010" font-family="Arial, Helvetica, sans-serif">
+    <path d="M72 84H1368M72 303H1368" stroke="#101010" stroke-width="2"/>
+    <text x="72" y="54" font-size="16" letter-spacing="1.2" font-weight="bold">SYSTEMS / IN MOTION</text>
+    <g font-size="17">
+      <text x="555" y="54">Experience</text>
+      <circle cx="682" cy="48" r="5"/>
+      <text x="697" y="54" font-weight="bold">Professional</text>
+      <text x="1145" y="54">EN　/　ES</text>
+      <text x="1368" y="54" text-anchor="end">CV ↓</text>
+    </g>
+    <text x="64" y="259" font-family="Georgia, 'Times New Roman', serif" font-size="219" letter-spacing="-7" textLength="1305" lengthAdjust="spacingAndGlyphs">Jhoe Miranda</text>
+    <g clip-path="url(#photo)">
+      <rect x="72" y="336" width="390" height="488" fill="#B8C1A3"/>
+      <g transform="translate(-23 533)">
+        <use href="#fin" x="0" y="0"/>
+    <use href="#fin" x="27" y="-10"/>
+    <use href="#fin" x="54" y="-20"/>
+    <use href="#fin" x="81" y="-30"/>
+    <use href="#fin" x="108" y="-40"/>
+    <use href="#fin" x="135" y="-50"/>
+    <use href="#fin" x="162" y="-60"/>
+    <use href="#fin" x="189" y="-70"/>
+    <use href="#fin" x="216" y="-80"/>
+    <use href="#fin" x="243" y="-90"/>
+    <use href="#fin" x="270" y="-100"/>
+    <use href="#fin" x="297" y="-110"/>
+    <use href="#fin" x="324" y="-120"/>
+    <use href="#fin" x="351" y="-130"/>
+    <use href="#fin" x="378" y="-140"/>
+      </g>
+      <path d="M255 580H279M267 568V592" stroke="#F2F1EC" stroke-width="2"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="14" letter-spacing="1.2">
+      <text x="72" y="852">01　 /　 PORTRAIT STUDY</text>
+      <text x="512" y="351">PROFILE</text>
+      <text x="970" y="351">INDEX</text>
+      <text x="1368" y="351" text-anchor="end">01 — 06</text>
+    </g>
+    <g font-size="39" letter-spacing="-1.5">
+      <text x="512" y="432">Junior Software</text>
+      <text x="512" y="474">Developer</text>
+    </g>
+    <g font-size="22">
+      <text x="512" y="528">Backend &amp; Full-Stack</text>
+      <text x="512" y="558">(TypeScript, Python)</text>
+    </g>
+    <g font-size="19">
+      <text x="512" y="651">Co-founder of Horum Labs, based in</text>
+      <text x="512" y="679">Bogotá and open to remote work.</text>
+      <text x="512" y="808">GitHub ↗</text>
+      <text x="649" y="808">LinkedIn ↗</text>
+    </g>
+    <path d="M512 824H595M649 824H744" stroke="#101010"/>
+    <g transform="translate(970 380)">
+      <path d="M0 0H398" stroke="#777873"/>
+      <text y="45" font-family="Consolas, monospace" font-size="15">01</text>
+      <text x="58" y="48" font-size="30" letter-spacing="-.7">Projects</text>
+      <path d="M373 37H396M387 28L396 37L387 46" stroke="#101010" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(970 454)">
+      <path d="M0 0H398" stroke="#777873"/>
+      <text y="45" font-family="Consolas, monospace" font-size="15">02</text>
+      <text x="58" y="48" font-size="30" letter-spacing="-.7">Experience</text>
+      <path d="M373 37H396M387 28L396 37L387 46" stroke="#101010" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(970 528)">
+      <path d="M0 0H398" stroke="#777873"/>
+      <text y="45" font-family="Consolas, monospace" font-size="15">03</text>
+      <text x="58" y="48" font-size="30" letter-spacing="-.7">Certificates</text>
+      <path d="M373 37H396M387 28L396 37L387 46" stroke="#101010" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(970 602)">
+      <path d="M0 0H398" stroke="#777873"/>
+      <text y="45" font-family="Consolas, monospace" font-size="15">04</text>
+      <text x="58" y="48" font-size="30" letter-spacing="-.7">Education</text>
+      <path d="M373 37H396M387 28L396 37L387 46" stroke="#101010" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(970 676)">
+      <path d="M0 0H398" stroke="#777873"/>
+      <text y="45" font-family="Consolas, monospace" font-size="15">05</text>
+      <text x="58" y="48" font-size="30" letter-spacing="-.7">Research</text>
+      <path d="M373 37H396M387 28L396 37L387 46" stroke="#101010" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(970 750)">
+      <path d="M0 0H398" stroke="#777873"/>
+      <text y="45" font-family="Consolas, monospace" font-size="15">06</text>
+      <text x="58" y="48" font-size="30" letter-spacing="-.7">Contact</text>
+      <path d="M373 37H396M387 28L396 37L387 46" stroke="#101010" stroke-width="2" fill="none"/>
+    </g>
+    <path d="M970 824H1368" stroke="#777873"/>
+  </g>
+</svg>

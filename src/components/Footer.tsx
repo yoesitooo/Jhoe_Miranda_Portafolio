@@ -27,7 +27,7 @@ export function Footer() {
           <p className="footer__tagline">{author.bio}.</p>
         </div>
         <div>
-          <h4>{t('footerNav')}</h4>
+          <h2>{t('footerNav')}</h2>
           <Link to="/">{t('home')}</Link>
           {SECTIONS.map((s) => (
             <Link key={s.path} to={s.path}>
@@ -36,7 +36,7 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h4>{t('footerProjects')}</h4>
+          <h2>{t('footerProjects')}</h2>
           {liveProjects.map((p) => (
             <a key={p.id} href={p.live_url} target="_blank" rel="noopener noreferrer">
               {p.title}
@@ -44,7 +44,7 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h4>{t('footerSocial')}</h4>
+          <h2>{t('footerSocial')}</h2>
           {author.socials.map((s) => (
             <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">
               {socialNames[s.type] ?? s.label}

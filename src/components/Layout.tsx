@@ -1,33 +1,51 @@
-import { useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { author } from '../content/data';
-import { BottomNav } from './BottomNav';
-import { EdgeGlow } from './EdgeGlow';
-import { Flashlight } from './Flashlight';
+import { ModeProvider, useMode } from './Mode';
 import { Footer } from './Footer';
 import { Nav } from './Nav';
 
 export function Layout() {
-  const { pathname } = useLocation();
+  return <ModeProvider><Shell /></ModeProvider>;
+}
+
+function Shell() {
+  const { mode } = useMode();
+  const { pathname, key } = useLocation();
+  const selection = useRef<{ key: string; href: string; y: number } | null>(null);
   // Only the first segment counts as "the page": opening /proyectos/<id> must not
   // remount the projects grid or scroll to the top.
   const page = pathname.split('/')[1] ?? '';
+  const previousPage = useRef(page);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const changed = previousPage.current !== page;
+    previousPage.current = page;
+    const previous = selection.current;
+    if (previous && previous.key === key) {
+      const link = Array.from(document.querySelectorAll<HTMLAnchorElement>('.folio-case'))
+        .find(item => item.href === previous.href);
+      link?.focus({ preventScroll: true });
+      window.scrollTo(0, previous.y);
+      return;
+    }
     window.scrollTo(0, 0);
-  }, [page]);
+    // Announce the destination after SPA navigation, never on first load or over a dialog.
+    if (changed && !document.querySelector('dialog[open]')) {
+      document.getElementById('content')?.focus({ preventScroll: true });
+    }
+  }, [page, page === '' ? key : null]);
 
   return (
-    <>
-      <EdgeGlow color={author.author_theme} />
-      <Flashlight />
+    <div className="portfolio" data-mode={mode}>
       <Nav />
-      {/* keyed by path so the page entrance animation replays on every navigation */}
-      <main key={page} className={page === '' ? 'page page--home' : 'page'}>
+      <main id="content" tabIndex={-1} key={page} className={page === '' ? 'page page--home' : 'page'}
+        onClickCapture={event => {
+          const link = (event.target as Element).closest<HTMLAnchorElement>('.folio-case');
+          if (link) selection.current = { key, href: link.href, y: window.scrollY };
+        }}>
         <Outlet />
       </main>
       <Footer />
-      <BottomNav />
-    </>
+    </div>
   );
 }

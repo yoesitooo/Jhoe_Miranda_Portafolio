@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import * as data from '../content/data';
+import { socialDestination, visibleRepository } from '../lib/availability';
 import type { Localized } from '../content/types';
 import { SECTION_COPY, type Section, type SectionCopy } from '../lib/sections';
 import { kindLabelsEs, strings, type Lang, type StringKey } from './strings';
@@ -13,12 +14,13 @@ export function localize<T extends object>(entry: Localized<T>, lang: Lang): T {
 }
 
 function buildContent(lang: Lang) {
+  const author = localize(data.author, lang);
   return {
-    author: localize(data.author, lang),
+    author: { ...author, socials: author.socials.map(s => ({ ...s, url: socialDestination(s.url) })) },
     stack: data.stack,
     projects: data.projects.map((p) => {
       const project = localize(p, lang);
-      return { ...project, type: project.type ?? 'project', tags: project.tags ?? [] };
+      return { ...project, repo_url: visibleRepository(project.repo_url), type: project.type ?? 'project', tags: project.tags ?? [] };
     }),
     certificates: data.certificates.map((c) => localize(c, lang)),
     education: data.education.map((c) => localize(c, lang)),

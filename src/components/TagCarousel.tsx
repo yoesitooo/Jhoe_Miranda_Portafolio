@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { StackItem } from '../content/types';
 import { useI18n } from '../i18n/LangProvider';
 import { useReducedMotion } from '../lib/hooks';
+import { useMode } from './Mode';
+import { isModalOpen, MODAL_EVENT } from '../lib/modal';
 
 function TagPill({ item }: { item: StackItem }) {
   const { kind } = useI18n();
@@ -19,9 +21,12 @@ function TagPill({ item }: { item: StackItem }) {
  * laid out in rows. Falls back to a static wrap with reduced motion.
  */
 export function TagCarousel({ items }: { items: StackItem[] }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const { mode } = useMode();
+  const reduced = useReducedMotion() || mode === 'professional';
+  const [paused, setPaused] = useState(false);
+  const still = reduced || paused;
   const [width, setWidth] = useState(0);
 
   useEffect(() => {
@@ -30,7 +35,7 @@ export function TagCarousel({ items }: { items: StackItem[] }) {
     const observer = new ResizeObserver(() => setWidth(el.clientWidth));
     observer.observe(el);
     return () => observer.disconnect();
-  }, [reduced]);
+  }, [still]);
 
   const rows = width <= 640 ? 4 : 7;
   const perRow = Math.max(2, Math.ceil(width / 420));
@@ -46,7 +51,7 @@ export function TagCarousel({ items }: { items: StackItem[] }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced || !width) return;
+    if (!el || still || !width) return;
     const trackWidth = el.clientWidth;
     const rowHeight = el.clientHeight / rows;
 
@@ -85,7 +90,7 @@ export function TagCarousel({ items }: { items: StackItem[] }) {
       raf = requestAnimationFrame(tick);
     };
     const start = () => {
-      if (raf || !visible || document.hidden) return;
+      if (raf || !visible || document.hidden || isModalOpen()) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };
@@ -100,31 +105,35 @@ export function TagCarousel({ items }: { items: StackItem[] }) {
       else stop();
     });
     io.observe(el);
-    const onVisibility = () => (document.hidden ? stop() : start());
+    const onVisibility = () => (document.hidden || isModalOpen() ? stop() : start());
+    window.addEventListener(MODAL_EVENT, onVisibility);
     document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       stop();
       io.disconnect();
+      window.removeEventListener(MODAL_EVENT, onVisibility);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [pills, rows, perRow, width, reduced]);
-
-  if (reduced) {
-    return (
-      <div className="tag-carousel is-static" aria-label={t('technologies')}>
-        {items.map((item) => (
-          <TagPill key={item.name} item={item} />
-        ))}
-      </div>
-    );
-  }
+  }, [pills, rows, perRow, width, still]);
 
   return (
-    <div className="tag-carousel" ref={ref} aria-label={t('technologies')}>
-      {pills.map((item, i) => (
-        <TagPill key={i} item={item} />
-      ))}
-    </div>
+    <>
+      {!reduced && (
+        <button className="tag-toggle" type="button" onClick={() => setPaused(value => !value)}>
+          {lang === 'es'
+            ? (still ? 'Reanudar movimiento' : 'Pausar y ver lista completa')
+            : (still ? 'Resume motion' : 'Pause and show full list')}
+        </button>
+      )}
+      <ul className={still ? 'tag-carousel is-static' : 'tag-list-hidden'} aria-label={t('technologies')}>
+        {items.map(item => <li key={item.name}><TagPill item={item} /></li>)}
+      </ul>
+      {!still && (
+        <div className="tag-carousel" ref={ref} aria-hidden="true">
+          {pills.map((item, i) => <TagPill key={i} item={item} />)}
+        </div>
+      )}
+    </>
   );
 }

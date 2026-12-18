@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">A · Jhoe Miranda — Experience</title>
+  <desc id="desc">Static identity study. The name occupies two lines beside a geometric portrait placeholder. CV, index and projects are immediately available in the proposed layout.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="878" y="134" width="490" height="616"/></clipPath>
+  </defs>
+  <rect width="1440" height="900" fill="#101010"/>
+  <g fill="#F2F1EC" font-family="Arial, Helvetica, sans-serif">
+    <path d="M72 98H1368M72 805H1368" stroke="#777873"/>
+    <path d="M72 60V38H78V60ZM83 60V38H89V60ZM94 60L102 38H108L100 60Z" fill="#B8C1A3"/>
+    <text x="124" y="55" font-size="16" font-weight="bold" letter-spacing="1.3">SYSTEMS / IN MOTION</text>
+    <g font-size="17">
+      <text x="543" y="55" fill="#B8C1A3">Experience</text>
+      <path d="M543 66H631" stroke="#B8C1A3" stroke-width="2"/>
+      <text x="665" y="55">Professional</text>
+      <text x="953" y="55">EN　/　ES</text>
+      <text x="1117" y="55">CV</text>
+      <path d="M1155 40V56M1149 50L1155 56L1161 50M1147 60H1163M1341 44H1368M1341 54H1368" fill="none" stroke="#F2F1EC" stroke-width="2"/>
+      <text x="1281" y="55">Index</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="15" letter-spacing="1.2" fill="#B8C1A3">
+      <text x="72" y="157">01 / 06　 IDENTITY</text>
+      <text x="876" y="779">FIG. 01　 PORTRAIT STUDY</text>
+      <text x="1368" y="779" text-anchor="end">4 : 5</text>
+    </g>
+    <g clip-path="url(#frame)">
+      <rect x="878" y="134" width="490" height="616" fill="#262626"/>
+      <path d="M878 339H1368M878 545H1368M1041 134V750M1205 134V750" stroke="#777873" opacity=".44"/>
+      <path d="M1412 438L1176 525 M1411 466L1167 538 M1409 495L1157 550 M1405 523L1146 559 M1399 550L1135 567 M1393 577L1124 573 M1384 603L1113 577 M1374 628L1103 580 M1363 652L1092 581 M1350 675L1082 581 M1337 696L1073 579 M1322 717L1065 577 M1306 735L1057 574 M1289 752L1050 570 M1271 767L1044 567 M1252 780L1038 563 M1233 792L1033 559 M1213 801L1028 555 M1193 808L1024 551 M1172 814L1020 546 M1151 817L1017 542 M1130 818L1013 538 M1109 817L1010 533 M1088 814L1007 529 M1067 808L1004 524 M1047 801L1000 518 M1027 792L997 512 M1008 780L994 505 M989 767L990 497 M971 752L987 488 M954 735L984 478 M938 717L981 467 M923 696L979 455 M910 675L977 442 M897 652L975 427 M886 628L975 412 M876 603L976 396 M867 577L977 380 M861 550L980 363 M855 523L984 346 M851 495L990 330 M849 466L996 314 M848 438L1004 299 M849 410L1013 286 M851 381L1023 274 M855 353L1034 265 M861 326L1045 257 M867 299L1056 251 M876 273L1067 247 M886 248L1077 244 M897 224L1088 243 M910 201L1098 243 M923 180L1107 245 M938 159L1115 247 M954 141L1123 250 M971 124L1130 254 M989 109L1136 257 M1008 96L1142 261 M1027 84L1147 265 M1047 75L1152 269 M1067 68L1156 273 M1088 62L1160 278 M1109 59L1163 282 M1130 58L1167 286 M1151 59L1170 291 M1172 62L1173 295 M1193 68L1176 300 M1213 75L1180 306 M1233 84L1183 312 M1252 96L1186 319 M1271 109L1190 327 M1289 124L1193 336 M1306 141L1196 346 M1322 159L1199 357 M1337 180L1201 369 M1350 201L1203 382 M1363 224L1205 397 M1374 248L1205 412 M1384 273L1204 428 M1393 299L1203 444 M1399 326L1200 461 M1405 353L1196 478 M1409 381L1190 494 M1411 410L1184 510" stroke="#B8C1A3" stroke-width="1.7"/>
+      <path d="M1078 412H1102M1090 400V424" stroke="#D9D8D2" stroke-width="2"/>
+    </g>
+    <g font-weight="bold" font-size="181" letter-spacing="-12">
+      <text x="62" y="335">JHOE</text>
+      <text x="60" y="490" textLength="765" lengthAdjust="spacingAndGlyphs">MIRANDA</text>
+    </g>
+    <text x="72" y="586" font-size="32" letter-spacing="-.7">Junior Software Developer</text>
+    <text x="72" y="623" font-size="23" fill="#D9D8D2">Backend &amp; Full-Stack (TypeScript, Python)</text>
+    <text x="72" y="738" font-size="22">View projects</text>
+    <path d="M72 750H274M246 731H274M265 722L274 731L265 740" stroke="#B8C1A3" fill="none" stroke-width="2"/>
+    <g font-size="16">
+      <text x="72" y="859" fill="#B8C1A3">01　Identity</text>
+      <text x="279" y="859">02　Infrastructure</text>
+      <text x="518" y="859">03　Intelligence</text>
+      <text x="743" y="859">04　Selected Work</text>
+      <text x="1002" y="859">05　Trajectory</text>
+      <text x="1368" y="859" text-anchor="end">06　Connection</text>
+    </g>
+  </g>
+</svg>

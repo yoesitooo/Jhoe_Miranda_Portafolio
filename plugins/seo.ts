@@ -14,7 +14,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { Plugin } from 'vite';
-import { author, experience, projects } from '../src/content/data';
+import { author, experience, projects } from '../src/content/data.ts';
 
 const SITE_URL = (
   process.env.SITE_URL ||
@@ -98,7 +98,7 @@ function jsonLd(): string {
     description: author.description,
     image: author.avatar,
     ...(SITE_URL && { url: SITE_URL }),
-    sameAs: author.socials.filter((s) => s.type !== 'mail').map((s) => s.url),
+    sameAs: author.socials.filter((s) => s.type !== 'mail' && s.type !== 'web').map((s) => s.url),
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Distrital Francisco José de Caldas' },
     ...(current && { worksFor: { '@type': 'Organization', name: current.company, url: current.company_url } }),
     address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
